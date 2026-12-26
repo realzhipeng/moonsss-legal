@@ -1,0 +1,8 @@
+# moonsss-legal
+
+Public legal pages (privacy policies) for moonsss apps, served with GitHub Pages at
+https://realzhipeng.github.io/moonsss-legal/
+
+Each app owns one top-level directory (e.g. `tidyenergy/`). Only edit your own app's directory.
+
+- tidyenergy: https://realzhipeng.github.io/moonsss-legal/tidyenergy/privacy/
