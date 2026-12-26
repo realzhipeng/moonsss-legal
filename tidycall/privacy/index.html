@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy / 隐私政策 — tidycall 代打电话</title>
+<style>
+:root { color-scheme: light dark; --fg:#1d2327; --muted:#5f6b73; --bg:#fff; --line:#dde3e7; --acc:#1f7a4d; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6eaed; --muted:#a3adb4; --bg:#14181b; --line:#2c3439; --acc:#6fcf97; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; -webkit-text-size-adjust:100%; }
+main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.5rem 0; }
+h2 { font-size:1.25rem; margin:2.25rem 0 .5rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1.05rem; margin:1.5rem 0 .25rem; }
+.meta { color:var(--muted); font-size:.9rem; }
+nav { display:flex; gap:.5rem; margin:1rem 0; }
+nav a { padding:.35rem .9rem; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--fg); }
+a { color:var(--acc); overflow-wrap:anywhere; }
+code { font-family:ui-monospace,Consolas,monospace; font-size:.88em; background:rgba(127,127,127,.14); padding:.05em .3em; border-radius:4px; overflow-wrap:anywhere; }
+ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy policy / 隐私政策 — tidycall 代打电话</h1>
+<p class="meta"><em>Last updated / 更新日期: 2026-12-26 · <a href="https://realzhipeng.github.io/moonsss-legal/tidycall/privacy/">https://realzhipeng.github.io/moonsss-legal/tidycall/privacy/</a></em></p>
+<nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
+<section id="en" lang="en"><h2>English</h2>
+<p><strong>Who we are.</strong> tidycall ("the app", package <code>app.moonsss.tidycall</code>) is an Android app that remote-controls an AI phone-call service (an appointment-calling assistant) which <strong>you run yourself</strong>. Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
+<p><strong>In short.</strong> The app is self-hosted: it connects only to the server address you pair it with. <strong>We run no server and receive none of your calls, phone numbers, names, summaries or tokens.</strong> There are no accounts with us, no ads, no analytics, no tracking and no crash-reporting SDK. Calls are placed by your server through your own Twilio account, and a language model writes the AI's replies through your own model account. Audio is not recorded and the other party's words are not stored.</p>
+<h3>Data involved</h3>
+<ul>
+<li><strong>Number called</strong> (typed or picked from your contacts), the <strong>purpose of the call</strong>, your <strong>name</strong>, the <strong>information the AI may tell the other party</strong> and a time window you give.</li>
+<li><strong>Call results</strong>: an AI-written summary, outcome, notes, the agreed appointment time, the estimated cost, and your own memo.</li>
+<li><strong>Live call text</strong> (what the other party said and what the AI said) shown while a call runs.</li>
+<li><strong>Device pairing</strong>: the server address, a device token, the device name and last-used time.</li>
+</ul>
+<p>The purpose and the "may tell" text are written by you and could include sensitive details (for example health-related ones). Only write what you are happy for the other party and the processors below to receive.</p>
+<h3>Where it is stored</h3>
+<ul>
+<li><strong>On your phone:</strong> the server address, device token, and your name and shareable information are kept in Android's encrypted storage (Keystore). They are excluded from Android cloud backup and device transfer (a new phone must be paired again). Live call text exists in memory only, and the app blocks screenshots of its screens.</li>
+<li><strong>On your server:</strong> call records (number, date, purpose, summary, outcome, notes, agreed time, memo, cost estimate) are kept in a SQLite database on the server you operate. The server stores only a <strong>hash</strong> of each device token.</li>
+<li><strong>Not stored:</strong> no call audio and no verbatim transcript is written to the database or logs. The live call text stays in server memory for about 15 minutes after the call so your phone can read it, then is discarded. The summary and notes are the AI's paraphrase and may contain a name or number the other party mentioned.</li>
+</ul>
+<h3>Third-party processors</h3>
+<p>These receive data from <strong>your server</strong> (not from us) when you place a call, under accounts and keys that you set up. Each has its own privacy policy and retention, which you should review.</p>
+<ul>
+<li><strong>Twilio</strong> — carries the call and runs ConversationRelay (speech to text and text to speech). Receives the number called, your caller ID, call time and duration, and the call audio while it is processed. The app's call requests set recording off.</li>
+<li><strong>Speech providers used through Twilio ConversationRelay</strong> — by default <strong>Deepgram</strong> (speech recognition) and <strong>ElevenLabs</strong> (voice synthesis). They are invoked by Twilio and handle the other party's speech and the AI's reply text during the call.</li>
+<li><strong>Language-model provider</strong> — <strong>OpenRouter</strong> (default; routes to Anthropic's Claude model) or <strong>Anthropic</strong> directly, as chosen by the server owner. Receives what the other party said (as text), your purpose, your name and the shareable information, to write replies and the summary. With OpenRouter the server asks that providers not collect or retain prompts (<code>data_collection: deny</code>); we do not control or guarantee the providers' own handling, and no such setting is sent for the direct Anthropic option.</li>
+</ul>
+<p>If you operate the server, you are responsible for these accounts. We do not sell data and do not share it for advertising.</p>
+<h3>The person you call</h3>
+<p>Every call opens with a spoken notice that it is an AI/computer program calling on your behalf. Do not switch on call recording in your Twilio account unless you have the consent that applicable law requires.</p>
+<h3>Permissions</h3>
+<ul>
+<li><strong>Internet / network state</strong> — to reach your own server and tell "phone offline" from "server unreachable".</li>
+<li><strong>Camera</strong> — only when you tap "scan" to pair by QR code; you can refuse and type the code instead. Images are not saved or sent.</li>
+<li><strong>Notifications</strong> (Android 13+), <strong>run at start-up</strong> — call-finished notes and appointment reminders, scheduled on the phone. A call-finished note shows the outcome and agreed time only.</li>
+<li><strong>Calendar / reminders</strong> — no calendar permission is requested and the app never reads your calendar. When you tap "add to calendar", it hands the appointment (title, time) to your calendar app, which saves it; "remind me" sets a local notification.</li>
+<li><strong>Contacts</strong> — no permission: you pick one contact in Android's own picker and the app receives only that contact's chosen number.</li>
+</ul>
+<h3>Retention and deletion</h3>
+<ul>
+<li>Call records are purged automatically after <strong>30 days</strong> by default (configurable by the server owner; records of the current month are kept until month-end because the monthly spending limit uses them).</li>
+<li>You can delete a record in the app at any time: its purpose, summary, notes, agreed time and memo are erased. The number, date and cost are kept only to count the daily, per-number and monthly limits, until the retention period ends.</li>
+<li>The server makes automatic SQLite backups (default daily, newest 14 kept) and can export records to JSON/CSV and restore from a backup. A backup may still contain a deleted or purged record until that backup is rotated out; delete backups as well for complete removal.</li>
+<li>Uninstalling the app removes its data on the phone; "revoke" in Settings invalidates a device token on the server. We hold no account of yours, so there is nothing for us to delete.</li>
+</ul>
+<h3>Your rights</h3>
+<p>Your data is on your own server and with the processors above, so access, correction and deletion are exercised there (the in-app delete, the server's export, or the processors' own channels). For questions about this policy contact <a href="mailto:support@moonsss.com">support@moonsss.com</a>. If you are in the EU/EEA you may also complain to your local data-protection authority.</p>
+<h3>Security</h3>
+<p>The app talks to the server over HTTPS (release builds refuse cleartext connections to public addresses). Device tokens are stored hashed on the server and encrypted on the phone.</p>
+<h3>Children</h3>
+<p>The app is not directed at children under 16 and we collect no personal data from anyone.</p>
+<h3>Changes</h3>
+<p>If this policy changes, the new text is published at this address and the date above is updated. Questions or requests: <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
+</section>
+<section id="zh" lang="zh-CN"><h2>中文</h2>
+<p><strong>我们是谁。</strong> tidycall 代打电话（以下简称"应用"，包名 <code>app.moonsss.tidycall</code>）是一款 Android 应用，用来遥控一个<strong>由你自己运营</strong>的 AI 电话服务（代你打电话预约的助手）。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
+<p><strong>一句话。</strong> 应用是自托管的：它只连接你配对的那台服务器。<strong>我们不运营任何服务器，不接收你的通话、电话号码、姓名、摘要或令牌。</strong> 我们这边没有账号，没有广告、统计分析、跟踪，也没有崩溃上报 SDK。电话由你的服务器通过你自己的 Twilio 账号拨出，AI 的回答由语言模型通过你自己的模型账号生成。不录音，也不保存对方的原话。</p>
+<h3>涉及的数据</h3>
+<ul>
+<li><strong>被叫号码</strong>（手输或从通讯录选取）、<strong>通话目的</strong>、你的<strong>姓名</strong>、<strong>允许 AI 告知对方的信息</strong>以及你给的时间窗口。</li>
+<li><strong>通话结果</strong>：AI 写的摘要、结果、备注，约定的预约时间，估算费用，以及你自己写的备忘。</li>
+<li><strong>通话实时文字</strong>（对方说的和 AI 说的），仅在通话进行时显示。</li>
+<li><strong>设备配对</strong>：服务器地址、设备令牌、设备名和最近使用时间。</li>
+</ul>
+<p>目的和"可告知信息"由你自己填写，可能包含敏感内容（例如与健康有关的信息）。请只写你愿意让对方和下列处理者收到的内容。</p>
+<h3>存在哪里</h3>
+<ul>
+<li><strong>你的手机：</strong>服务器地址、设备令牌、你的姓名和可告知信息保存在 Android 加密存储（Keystore）中，不进入系统云备份和设备迁移（换新手机需要重新配对）。通话实时文字只在内存里；应用画面禁止截屏。</li>
+<li><strong>你的服务器：</strong>通话记录（号码、日期、目的、摘要、结果、备注、约定时间、备忘、估算费用）保存在你自己运营的服务器上的 SQLite 数据库里。服务器只保存每个设备令牌的<strong>哈希</strong>。</li>
+<li><strong>不保存：</strong>通话音频和逐字稿都不写入数据库或日志。通话实时文字在通话结束后只在服务器内存里留约 15 分钟，供手机读取，之后丢弃。摘要和备注是 AI 的转述，可能含对方提到的姓名或电话。</li>
+</ul>
+<h3>第三方处理者</h3>
+<p>你拨打电话时，下列服务商从<strong>你的服务器</strong>（而不是从我们）收到数据，使用的是你自己开通的账号和密钥。它们各有自己的隐私政策和保留期，请自行查阅。</p>
+<ul>
+<li><strong>Twilio</strong> —— 承载电话并运行 ConversationRelay（语音转文字、文字转语音）。会收到被叫号码、你的主叫号码、通话时间与时长，以及处理中的通话音频。应用发起通话时设置为不录音。</li>
+<li><strong>经 Twilio ConversationRelay 调用的语音服务商</strong> —— 默认是 <strong>Deepgram</strong>（语音识别）和 <strong>ElevenLabs</strong>（语音合成）。由 Twilio 调用，通话中处理对方的语音和 AI 回答的文字。</li>
+<li><strong>语言模型服务商</strong> —— <strong>OpenRouter</strong>（默认，转发到 Anthropic 的 Claude 模型）或直连 <strong>Anthropic</strong>，由服务器所有者选择。会收到对方说的话（文字）、你的目的、姓名和可告知信息，用来生成回答和摘要。使用 OpenRouter 时，服务器会请求服务商不收集、不留存提示内容（<code>data_collection: deny</code>）；服务商自身如何处理我们无法控制也不作保证；直连 Anthropic 时不发送这项设置。</li>
+</ul>
+<p>如果服务器由你运营，这些账号由你负责。我们不出售数据，也不为广告而共享。</p>
+<h3>接听电话的人</h3>
+<p>每通电话开头都会播报一句固定提示：这是 AI/计算机程序，代你来电。除非你已取得适用法律要求的同意，请不要在你的 Twilio 账号里打开通话录音。</p>
+<h3>权限</h3>
+<ul>
+<li><strong>网络 / 网络状态</strong> —— 连接你自己的服务器，并区分"手机没网"和"服务器连不上"。</li>
+<li><strong>相机</strong> —— 只在你点"扫码"用二维码配对时使用；可以拒绝并改为手输配对码。图像不保存也不上传。</li>
+<li><strong>通知</strong>（Android 13 及以上）、<strong>开机启动</strong> —— 通话结束通知和预约提醒，在手机本地安排。通话结束通知只显示结果和约定时间。</li>
+<li><strong>日历 / 提醒</strong> —— 不申请日历权限，应用也从不读取你的日历。点"加入日历"时，应用把预约（标题、时间）交给你的日历应用，由它保存；"提醒我"设置的是本机通知。</li>
+<li><strong>通讯录</strong> —— 不申请权限：你在 Android 自带的选择器里选一个联系人，应用只拿到所选的那个号码。</li>
+</ul>
+<h3>保留与删除</h3>
+<ul>
+<li>通话记录默认在 <strong>30 天</strong>后自动清除（服务器所有者可调整；当月的记录会保留到月底，因为每月费用上限要用到它们）。</li>
+<li>你可以随时在应用里删除一条记录：目的、摘要、备注、约定时间和备忘会被抹掉；号码、日期和费用只为统计每日、同号码和每月上限而保留，直到保留期结束。</li>
+<li>服务器会自动做 SQLite 备份（默认每天一次，保留最新 14 份），也可以把记录导出为 JSON/CSV，或从备份恢复。已删除或已清除的记录可能仍在旧备份里，直到该备份被轮换；要彻底删除请连备份一起删。</li>
+<li>卸载应用即删除手机上的数据；在设置里"吊销"可使某台设备的令牌在服务器上失效。我们没有你的账号，因此没有可供我们删除的数据。</li>
+</ul>
+<h3>你的权利</h3>
+<p>你的数据在你自己的服务器和上述处理者那里，因此访问、更正、删除请在那里行使（应用内删除、服务器导出，或各服务商自己的渠道）。关于本政策的疑问请联系 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。欧盟/欧洲经济区用户也可向当地数据保护监管机构投诉。</p>
+<h3>安全</h3>
+<p>应用通过 HTTPS 与服务器通信（发布版不允许明文连接公网地址）。设备令牌在服务器上只存哈希，在手机上加密存储。</p>
+<h3>儿童</h3>
+<p>应用不面向 16 岁以下儿童，我们也不向任何人收集个人数据。</p>
+<h3>变更</h3>
+<p>本政策如有变更，新文本会发布在本地址，并更新上面的日期。如有疑问或请求，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+</section>
+</main>
+</body>
+</html>
