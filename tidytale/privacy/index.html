@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy / 隐私政策 — TidyTale</title>
+<style>
+:root { color-scheme: light dark; --fg:#1d2327; --muted:#5f6b73; --bg:#fff; --line:#dde3e7; --acc:#1f7a4d; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6eaed; --muted:#a3adb4; --bg:#14181b; --line:#2c3439; --acc:#6fcf97; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; -webkit-text-size-adjust:100%; }
+main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+h1 { font-size:1.45rem; line-height:1.3; margin:.5rem 0; }
+h2 { font-size:1.25rem; margin:2.25rem 0 .5rem; padding-top:1rem; border-top:1px solid var(--line); }
+h3 { font-size:1.05rem; margin:1.5rem 0 .25rem; }
+.meta { color:var(--muted); font-size:.9rem; }
+nav { display:flex; gap:.5rem; margin:1rem 0; }
+nav a { padding:.35rem .9rem; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--fg); }
+a { color:var(--acc); overflow-wrap:anywhere; }
+code { font-family:ui-monospace,Consolas,monospace; font-size:.88em; background:rgba(127,127,127,.14); padding:.05em .3em; border-radius:4px; overflow-wrap:anywhere; }
+ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy policy / 隐私政策 — TidyTale</h1>
+<p class="meta"><em>Last updated / 更新日期: 2026-12-26 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidytale/privacy/">https://realzhipeng.github.io/moonsss-legal/tidytale/privacy/</a></em></p>
+<nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
+<section id="en" lang="en"><h2>English</h2>
+<p><strong>Who we are.</strong> TidyTale ("the app", package <code>app.moonsss.tidytale</code>) lets you chat a story idea and get a short video: the app sends your text to a TidyTale server, which writes the story, makes the pictures and clips and assembles the video. Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
+<p><strong>In short.</strong> The app has no accounts with us, no ads, no analytics SDK and no tracking. It is only a client: everything you type is sent to the <strong>TidyTale server address you enter in Settings</strong>, together with an access token for that server. The app does not upload your photos, contacts or location, and it asks for no permission other than network access.</p>
+<h3>What the app stores on your device</h3>
+<ul>
+<li>The server address, your quality choice (fast / quality) and the id of the project you last opened, in the app's private preferences.</li>
+<li>The server access token, in the platform's secure storage (Android Keystore-backed storage / iOS Keychain).</li>
+<li>A temporary copy of a finished video, only when you tap Share; it is written to the app's cache folder and handed to the system share sheet. Where it goes after that is your choice.</li>
+<li>Videos and images you view are streamed from the server; the app does not keep a separate library of them on the phone.</li>
+<li>Android automatic backup is switched off for the app, so the token is not copied to cloud or adb backups.</li>
+</ul>
+<h3>What the app sends, and to whom</h3>
+<p>The app makes network requests to one place only: the TidyTale server address you configured. It sends your story idea and the chat messages you write, your quality choice, the interface language, the app version, and the access token. It receives story text, images and videos for your projects.</p>
+<p>Who runs that server is up to the person who set it up (the server is self-hosted software). If you use a server operated by someone else, that operator receives and controls the data described below, and its own terms and privacy practices also apply; if you run your own, the data stays on your machines. Please use a private network or <code>https</code>: the app warns you when the address starts with <code>http://</code>, because the token and your text are then not encrypted on the way.</p>
+<h3>What the server does with your text (as the TidyTale server software is built)</h3>
+<ol>
+<li><strong>Stored on the server.</strong> In a database and files in the server's data folder: your projects (idea, title, style, language, quality), the chat messages, the story and character/scene descriptions, the generated images and clips, the final video, thumbnails, job status and event history, and per-day usage counters. Access tokens are stored only as a SHA-256 hash.</li>
+<li><strong>Story writing — Anthropic.</strong> The server sends your idea and chat text (and story data needed to revise it) to Anthropic's Claude API (<code>api.anthropic.com</code>) to write and revise the story. Anthropic processes it under its own terms and privacy policy. The server does not log the text of these requests.</li>
+<li><strong>Finding real photos — Pexels.</strong> For realistic-style stories the server turns each place, person or animal in the story into a short search phrase (derived from your story, e.g. "elderly woman portrait") and sends that phrase to the Pexels photo search API (<code>api.pexels.com</code>), then downloads the matching stock photos from Pexels' image servers (<code>images.pexels.com</code>). These are Pexels stock photos, not photos of you; your own photos are never uploaded or searched for. Downloaded photos are cached on the server. The candidate stock photos, and the generated frames when they are quality-checked, are shown to Claude (Anthropic) so it can choose the best photo and check the result for defects.</li>
+<li><strong>Face identity checks — on the server only.</strong> To keep a character looking like the same person from shot to shot, the server runs small face detection and recognition models (OpenCV YuNet and SFace) on the stock photos and on the generated frames. They compute temporary numerical face embeddings that are used to compare two images in memory; they are not stored, not matched against any database and not used to identify real people. The models themselves (about 39 MB) are downloaded once from GitHub (<code>github.com/opencv/opencv_zoo</code>) to the server. No face recognition is performed on your device and the app has no camera access.</li>
+<li><strong>Image and video generation.</strong> Pictures and video clips are produced by image/video generation models (ComfyUI) run on the server operator's own GPU machine, reached by the address the operator configures. The story text and prompts go to that machine; the app's server software does not send them to any other generation service. The final video is assembled on the server with ffmpeg.</li>
+<li><strong>Limits.</strong> The server rate-limits requests and counts per-user daily usage (projects and Claude tokens) to prevent abuse, and refuses some blocked content terms.</li>
+</ol>
+<p>Generated stories, images and videos are AI-generated. Please do not type in other people's personal or sensitive information, because it would be sent to the services listed above.</p>
+<h3>Retention and deletion</h3>
+<ul>
+<li>The server keeps your projects until you delete them; there is no automatic expiry in the server software. Deleting a project in the app removes its database records, chat messages, events and all generated files from the server (a project that is still rendering must finish or be cancelled first). Cached stock photos, which are not personal data, are not removed with a project.</li>
+<li>Deleting the server access token (revoke) or the server's data folder removes the remaining account data; ask the server operator, or write to us if we operate it.</li>
+<li>Data already sent to Anthropic and Pexels is handled under their policies and retention rules; we cannot delete it from there.</li>
+<li>On your phone, remove the local settings and token by clearing the app's storage or uninstalling the app.</li>
+</ul>
+<h3>Permissions</h3>
+<ul>
+<li><strong>Internet</strong> (Android) — to talk to your TidyTale server. This is the only permission the Android app requests.</li>
+<li><strong>Local network</strong> (iOS) — to reach a server on your home network or over Tailscale. No camera, microphone, photo library, location or contacts permission is requested.</li>
+</ul>
+<h3>Children</h3>
+<p>The app is not directed at children under 13 (or the minimum age in your country) and we do not knowingly collect personal data from children. Stories may feature children as fictional characters; those are generated or stock images of fictional characters, not data about a real child. If you believe a child has sent us personal data, write to <a href="mailto:support@moonsss.com">support@moonsss.com</a> and we will help delete it.</p>
+<h3>Selling or sharing data</h3>
+<p>We do not sell your data, use it for advertising or profiling, or share it other than with the services described above that are needed to produce your video.</p>
+<h3>Changes</h3>
+<p>If this policy changes, the new text is published at this address and the date above is updated. Questions or requests: <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
+</section>
+<section id="zh" lang="zh-CN"><h2>中文</h2>
+<p><strong>我们是谁。</strong> TidyTale（以下简称"应用"，包名 <code>app.moonsss.tidytale</code>）让你通过聊天描述一个故事想法，得到一段短视频：应用把你的文字发送到 TidyTale 服务器，由服务器写故事、生成图片和视频片段并合成视频。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
+<p><strong>一句话。</strong> 应用没有我们的账号体系，没有广告、没有统计分析 SDK、没有跟踪。它只是一个客户端：你输入的所有内容，都会连同该服务器的访问令牌，发送到你在“设置”里填写的 <strong>TidyTale 服务器地址</strong>。应用不会上传你的照片、通讯录或位置，除网络访问外不申请任何权限。</p>
+<h3>应用在你的设备上保存什么</h3>
+<ul>
+<li>服务器地址、你选择的质量档位（快速 / 高质量）以及上次打开的项目编号，保存在应用的私有偏好设置中。</li>
+<li>服务器访问令牌，保存在系统的安全存储中（Android Keystore 支持的存储 / iOS 钥匙串）。</li>
+<li>仅在你点击“分享”时，成片会临时下载到应用缓存目录，并交给系统分享面板；之后去向由你决定。</li>
+<li>你查看的视频和图片是从服务器流式读取的，应用不会在手机上另建一个媒体库。</li>
+<li>应用已关闭 Android 自动备份，令牌不会进入云备份或 adb 备份。</li>
+</ul>
+<h3>应用发送什么，发给谁</h3>
+<p>应用只向一个地方发送网络请求：你配置的 TidyTale 服务器地址。发送内容包括你的故事想法和聊天消息、质量档位、界面语言、应用版本和访问令牌；接收内容是你项目的故事文字、图片和视频。</p>
+<p>服务器由谁运营，取决于搭建它的人（服务器是可自行部署的软件）。如果你使用别人运营的服务器，下面描述的数据由该运营者接收和掌控，其条款和隐私做法同样适用；如果你自己部署，数据只留在你自己的机器上。请使用私有网络或 <code>https</code>：当地址以 <code>http://</code> 开头时应用会提示，因为此时令牌和文字在传输中不加密。</p>
+<h3>服务器如何处理你的文字（按 TidyTale 服务器软件的实际实现）</h3>
+<ol>
+<li><strong>服务器上保存的内容。</strong> 保存在服务器数据目录的数据库和文件中：你的项目（想法、标题、风格、语言、质量）、聊天消息、故事及角色/场景描述、生成的图片和片段、成片、缩略图、任务状态与事件记录，以及每日用量计数。访问令牌只以 SHA-256 哈希形式保存。</li>
+<li><strong>写故事 —— Anthropic。</strong> 服务器把你的想法和聊天文字（以及修改故事所需的故事数据）发送到 Anthropic 的 Claude API（<code>api.anthropic.com</code>）来撰写和修改故事。Anthropic 按其自身条款和隐私政策处理。服务器不会记录这些请求的文字内容。</li>
+<li><strong>查找真实照片 —— Pexels。</strong> 对写实风格的故事，服务器会把故事中的每个地点、人物或动物转成一个简短的搜索短语（由你的故事推导，例如“老年女性肖像”），发送给 Pexels 图片搜索 API（<code>api.pexels.com</code>），再从 Pexels 图片服务器（<code>images.pexels.com</code>）下载匹配的图库照片。这些是 Pexels 的图库照片，不是你的照片；你自己的照片不会被上传或被搜索。下载的照片缓存在服务器上。候选图库照片以及做质量检查时的生成画面，会展示给 Claude（Anthropic），用于挑选最合适的照片并检查缺陷。</li>
+<li><strong>人脸身份比对 —— 仅在服务器上。</strong> 为了让同一角色在不同镜头里长得一致，服务器会在图库照片和生成画面上运行小型人脸检测与识别模型（OpenCV YuNet 与 SFace），计算临时的人脸数值特征，仅在内存中用于比较两张图片；这些特征不会被保存，不会与任何数据库比对，也不用于识别真实的人。模型文件本身（约 39 MB）在服务器上首次使用时从 GitHub（<code>github.com/opencv/opencv_zoo</code>）下载。你的设备上不做人脸识别，应用也没有相机权限。</li>
+<li><strong>图片和视频生成。</strong> 图片与视频片段由图像/视频生成模型（ComfyUI）生成，运行在服务器运营者自己的 GPU 机器上，地址由运营者配置。故事文字和提示词会发送到该机器；服务器软件不会把它们发给其他生成服务。成片由服务器用 ffmpeg 合成。</li>
+<li><strong>限制。</strong> 服务器会限制请求频率，按用户统计每日用量（项目数和 Claude token 数）以防滥用，并拒绝部分被屏蔽的内容词。</li>
+</ol>
+<p>生成的故事、图片和视频均由 AI 生成。请不要输入他人的个人信息或敏感信息，因为这些内容会被发送到上述服务。</p>
+<h3>保留与删除</h3>
+<ul>
+<li>服务器会一直保留你的项目直到你删除它；服务器软件没有自动过期机制。在应用中删除项目，会从服务器移除其数据库记录、聊天消息、事件和全部生成文件（仍在生成中的项目需先完成或取消）。缓存的图库照片不属于个人数据，不会随项目删除。</li>
+<li>吊销服务器访问令牌，或删除服务器数据目录，即可清除其余账户数据；请联系服务器运营者，若由我们运营则请写信给我们。</li>
+<li>已发送给 Anthropic 和 Pexels 的数据按其政策和保留规则处理，我们无法从那里删除。</li>
+<li>在手机上，清除应用存储或卸载应用即可删除本地设置和令牌。</li>
+</ul>
+<h3>权限</h3>
+<ul>
+<li><strong>网络</strong>（Android）—— 用于连接你的 TidyTale 服务器。这是 Android 应用申请的唯一权限。</li>
+<li><strong>本地网络</strong>（iOS）—— 用于连接家庭网络或 Tailscale 上的服务器。不申请相机、麦克风、相册、位置或通讯录权限。</li>
+</ul>
+<h3>儿童</h3>
+<p>应用不面向 13 岁以下儿童（或你所在国家/地区规定的最低年龄），我们也不会故意收集儿童的个人数据。故事中可能出现作为虚构角色的儿童，这些是生成图像或图库图像中的虚构角色，不是真实儿童的数据。如果你认为有儿童向我们提交了个人数据，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>，我们会协助删除。</p>
+<h3>出售或共享数据</h3>
+<p>我们不出售你的数据，不用于广告或用户画像，除上述为制作视频所必需的服务外也不向其他方共享。</p>
+<h3>变更</h3>
+<p>本政策如有变更，新文本会发布在本地址，并更新上面的日期。如有疑问或请求，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+</section>
+</main>
+</body>
+</html>
