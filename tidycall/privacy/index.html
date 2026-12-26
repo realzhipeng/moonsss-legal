@@ -39,7 +39,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>The purpose and the "may tell" text are written by you and could include sensitive details (for example health-related ones). Only write what you are happy for the other party and the processors below to receive.</p>
 <h3>Where it is stored</h3>
 <ul>
-<li><strong>On your phone:</strong> the server address, device token, and your name and shareable information are kept in Android's encrypted storage (Keystore). They are excluded from Android cloud backup and device transfer (a new phone must be paired again). Live call text exists in memory only, and the app blocks screenshots of its screens.</li>
+<li><strong>On your phone:</strong> the server address, device token, and your name and shareable information are kept in Android's encrypted storage (Keystore). They are excluded from Android cloud backup and device transfer (a new phone must be paired again). Live call text exists in memory only; the live-call and call-result screens block screenshots and the recents thumbnail.</li>
 <li><strong>On your server:</strong> call records (number, date, purpose, summary, outcome, notes, agreed time, memo, cost estimate) are kept in a SQLite database on the server you operate. The server stores only a <strong>hash</strong> of each device token.</li>
 <li><strong>Not stored:</strong> no call audio and no verbatim transcript is written to the database or logs. The live call text stays in server memory for about 15 minutes after the call so your phone can read it, then is discarded. The summary and notes are the AI's paraphrase and may contain a name or number the other party mentioned.</li>
 </ul>
@@ -51,13 +51,14 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>Language-model provider</strong> — <strong>OpenRouter</strong> (default; routes to Anthropic's Claude model) or <strong>Anthropic</strong> directly, as chosen by the server owner. Receives what the other party said (as text), your purpose, your name and the shareable information, to write replies and the summary. With OpenRouter the server asks that providers not collect or retain prompts (<code>data_collection: deny</code>); we do not control or guarantee the providers' own handling, and no such setting is sent for the direct Anthropic option.</li>
 </ul>
 <p>If you operate the server, you are responsible for these accounts. We do not sell data and do not share it for advertising.</p>
+<p><strong>Google ML Kit (QR scanning library).</strong> The app bundles Google ML Kit barcode scanning to read the pairing QR code on the phone; the image never leaves the phone. As Google documents, the library may send Google anonymous usage and performance diagnostics (such as library version, device model, recognition time) through Google Data Transport, without the image or the code's content. The app itself has no account, ads, analytics or crash-reporting SDK and sends nothing to us. Google's privacy policy applies.</p>
 <h3>The person you call</h3>
 <p>Every call opens with a spoken notice that it is an AI/computer program calling on your behalf. Do not switch on call recording in your Twilio account unless you have the consent that applicable law requires.</p>
 <h3>Permissions</h3>
 <ul>
 <li><strong>Internet / network state</strong> — to reach your own server and tell "phone offline" from "server unreachable".</li>
-<li><strong>Camera</strong> — only when you tap "scan" to pair by QR code; you can refuse and type the code instead. Images are not saved or sent.</li>
-<li><strong>Notifications</strong> (Android 13+), <strong>run at start-up</strong> — call-finished notes and appointment reminders, scheduled on the phone. A call-finished note shows the outcome and agreed time only.</li>
+<li><strong>Camera</strong> — only when you tap "scan" to pair by QR code; you can refuse and type the code instead. Images are not saved or sent. The scan is read on the phone by the bundled Google ML Kit barcode library, which may send Google anonymous usage and performance data without the image or the code's content (see above).</li>
+<li><strong>Notifications</strong> (Android 13+), <strong>run at start-up</strong>, <strong>vibrate</strong> — call-finished notes and appointment reminders, scheduled on the phone; a reminder may vibrate. A call-finished note shows the outcome and agreed time only.</li>
 <li><strong>Calendar / reminders</strong> — no calendar permission is requested and the app never reads your calendar. When you tap "add to calendar", it hands the appointment (title, time) to your calendar app, which saves it; "remind me" sets a local notification.</li>
 <li><strong>Contacts</strong> — no permission: you pick one contact in Android's own picker and the app receives only that contact's chosen number.</li>
 </ul>
@@ -90,7 +91,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>目的和"可告知信息"由你自己填写，可能包含敏感内容（例如与健康有关的信息）。请只写你愿意让对方和下列处理者收到的内容。</p>
 <h3>存在哪里</h3>
 <ul>
-<li><strong>你的手机：</strong>服务器地址、设备令牌、你的姓名和可告知信息保存在 Android 加密存储（Keystore）中，不进入系统云备份和设备迁移（换新手机需要重新配对）。通话实时文字只在内存里；应用画面禁止截屏。</li>
+<li><strong>你的手机：</strong>服务器地址、设备令牌、你的姓名和可告知信息保存在 Android 加密存储（Keystore）中，不进入系统云备份和设备迁移（换新手机需要重新配对）。通话实时文字只在内存里；通话进行中和通话结果画面禁止截屏及最近任务缩略图。</li>
 <li><strong>你的服务器：</strong>通话记录（号码、日期、目的、摘要、结果、备注、约定时间、备忘、估算费用）保存在你自己运营的服务器上的 SQLite 数据库里。服务器只保存每个设备令牌的<strong>哈希</strong>。</li>
 <li><strong>不保存：</strong>通话音频和逐字稿都不写入数据库或日志。通话实时文字在通话结束后只在服务器内存里留约 15 分钟，供手机读取，之后丢弃。摘要和备注是 AI 的转述，可能含对方提到的姓名或电话。</li>
 </ul>
@@ -102,13 +103,14 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>语言模型服务商</strong> —— <strong>OpenRouter</strong>（默认，转发到 Anthropic 的 Claude 模型）或直连 <strong>Anthropic</strong>，由服务器所有者选择。会收到对方说的话（文字）、你的目的、姓名和可告知信息，用来生成回答和摘要。使用 OpenRouter 时，服务器会请求服务商不收集、不留存提示内容（<code>data_collection: deny</code>）；服务商自身如何处理我们无法控制也不作保证；直连 Anthropic 时不发送这项设置。</li>
 </ul>
 <p>如果服务器由你运营，这些账号由你负责。我们不出售数据，也不为广告而共享。</p>
+<p><strong>Google ML Kit（扫码库）。</strong> 应用内置 Google ML Kit 条码扫描，用于在手机上读二维码，图像不离开手机。按 Google 的说明，该库可能通过 Google Data Transport 向 Google 发送匿名的使用与性能诊断数据（如库的版本、设备型号、识别耗时），不含图像和二维码内容；应用本身没有账号、广告、统计或崩溃上报 SDK，也不向我们发送任何数据。适用 Google 的隐私政策。</p>
 <h3>接听电话的人</h3>
 <p>每通电话开头都会播报一句固定提示：这是 AI/计算机程序，代你来电。除非你已取得适用法律要求的同意，请不要在你的 Twilio 账号里打开通话录音。</p>
 <h3>权限</h3>
 <ul>
 <li><strong>网络 / 网络状态</strong> —— 连接你自己的服务器，并区分"手机没网"和"服务器连不上"。</li>
-<li><strong>相机</strong> —— 只在你点"扫码"用二维码配对时使用；可以拒绝并改为手输配对码。图像不保存也不上传。</li>
-<li><strong>通知</strong>（Android 13 及以上）、<strong>开机启动</strong> —— 通话结束通知和预约提醒，在手机本地安排。通话结束通知只显示结果和约定时间。</li>
+<li><strong>相机</strong> —— 只在你点"扫码"用二维码配对时使用；可以拒绝并改为手输配对码。图像不保存也不上传。扫码由内置的 Google ML Kit 条码库在手机上识别；该库可能向 Google 发送不含图像和二维码内容的匿名使用与性能数据（见上文）。</li>
+<li><strong>通知</strong>（Android 13 及以上）、<strong>开机启动</strong>、<strong>振动</strong> —— 通话结束通知和预约提醒，在手机本地安排，提醒时可振动。通话结束通知只显示结果和约定时间。</li>
 <li><strong>日历 / 提醒</strong> —— 不申请日历权限，应用也从不读取你的日历。点"加入日历"时，应用把预约（标题、时间）交给你的日历应用，由它保存；"提醒我"设置的是本机通知。</li>
 <li><strong>通讯录</strong> —— 不申请权限：你在 Android 自带的选择器里选一个联系人，应用只拿到所选的那个号码。</li>
 </ul>
