@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidyEdge Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>TidyEdge · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-26 · Last updated / 最后更新：2026-12-26 · Applies to TidyEdge 1.51.0 and later / 适用版本：1.51.0 起 · App id: app.moonsss.tidyedge · <a href="https://realzhipeng.github.io/moonsss-legal/tidyedge/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyedge/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> TidyEdge has no account, no ads, no analytics and no crash-reporting SDK. What you create stays on your device. We run no server and receive none of your data.</p>
+<p><strong>Stored on your device only</strong>: watchlist, groups, notes, holdings (lots you type or import; never sent anywhere, not in the brief or any AI request), alerts, tracking records, settings, cached prices/news/earnings/market readings, AI chat history (if used). The keys you enter (Twelve Data, Finnhub, FRED, AI provider) are kept in the Android Keystore through encrypted storage, never in a file. Android backup is off. Uninstalling deletes it.</p>
+<p><strong>Requests the app makes (HTTPS), directly from your device to</strong></p>
+<ul>
+<li>Yahoo Finance (api hosts query1/query2.finance.yahoo.com, fc.yahoo.com; only if you choose Yahoo in Settings, never preselected): ticker symbols, for daily prices, delayed quotes, news search, earnings dates and estimates. With "Not now" or Finnhub chosen Yahoo is never contacted.</li>
+<li>Twelve Data (api.twelvedata.com; only if you enter your own free key): ticker symbol and start and end dates, for daily prices; your key goes in a request header to api.twelvedata.com only. When you save a key the app first asks for one stock's prices to test it; a key the service refuses is not kept. Choosing "Not now" in Settings deletes a stored key.</li>
+<li>Google News RSS (news.google.com): ticker symbol or the words you type in news search, for headlines. If you chose Yahoo or Finnhub, the app asks Google News automatically whenever that source fails or has no headlines, also for background alerts and the daily brief. If you chose no news source (for example only a Twelve Data key for prices), Google News is asked only after you tap to see news.</li>
+<li>SEC EDGAR (efts.sec.gov, data.sec.gov): ticker symbol and company number, for company facts and filing links; for a US-listed company (never for a fund) whose chosen source has no next report date, also the list of its past filings, from which the app reads the days of its earnings releases (8-K Item 2.02) to estimate the next report day, shown as an estimate; this also happens when "Not now" is the chosen source. The User-Agent names the app and the contact support@moonsss.com, as the SEC requires.</li>
+<li>Finnhub (finnhub.io; only if you choose it and enter your free key): ticker and date range, for report dates, EPS, company news and delayed quotes; your key goes in a request header to finnhub.io only.</li>
+<li>FRED, St. Louis Fed (api.stlouisfed.org), only if you save your own free FRED key (Settings > Data source): the ids of a few public data series (S&amp;P 500, 10-year Treasury yield, VIX, dollar index and similar), the first date of the period asked for, and your key, for the market page and, if you switched it on, the daily brief: only when the saved copy is out of date (not more than once an hour per series) or when you refresh the market page. FRED's API takes the key only in the request address (not in a header), so it travels inside the encrypted HTTPS request to api.stlouisfed.org; the app keeps it out of its error messages. No ticker, no other personal data. The key is kept encrypted on your device (Android Keystore) and sent only to FRED. With no key saved the app does not contact FRED at all.</li>
+<li>Federal Reserve (www.federalreserve.gov): a fixed page with the FOMC meeting dates, for the market calendar. No ticker, no personal data.</li>
+<li>Your chosen AI provider (api.anthropic.com for Anthropic, or the address you typed for an OpenAI-compatible server; only if you enter a key and tap "Agree and continue" on the screen naming the host): for a stock reading, the ticker, latest close, factor readings, rule signals and back-test numbers, up to 10 headline titles, earnings and revenue figures; for chat, the messages you type and the data the model looks up in the app (watchlist with closes, quotes, back-test results, headlines, earnings, your alert list). Your key goes only to that provider's host. The provider's own privacy policy applies to what it receives; you can withdraw consent in Settings.</li>
+<li>Microphone (optional): the audio is handled by your phone's speech recogniser (usually Google), not by us; the app receives only text.</li>
+</ul>
+<p>Until you pick a data source on the first-use page ("Not now, show the sample only" counts as a pick), the app makes none of these requests: no prices, news or filings are downloaded, and the screens say so. The only exception is a Twelve Data key you paste on that page yourself: to test it, the app asks Twelve Data for one stock's price. Skipping that page records nothing and keeps it that way.</p>
+<p>Every web request exposes your IP address to the receiving service. We send no name, email, device ID, advertising ID, location or contacts.</p>
+<p><strong>Permissions</strong>: INTERNET; POST_NOTIFICATIONS (alerts); RECEIVE_BOOT_COMPLETED (keep reminders after restart); RECORD_AUDIO (voice button only). Added by the background-task library (Android WorkManager, through the workmanager plugin) that runs the alert checks, the daily brief and the widget refresh in the background: ACCESS_NETWORK_STATE (wait for a connection), WAKE_LOCK (let a check finish while the screen is off), FOREGROUND_SERVICE and FOREGROUND_SERVICE_SHORT_SERVICE (a short background check may run for a moment as a foreground service; it records no audio and reads no location); added by the notification library: VIBRATE (alert vibration). None of these reads data from your device.</p>
+<p><strong>Children</strong>: TidyEdge is meant for adults (18+) and is not directed at children or anyone under 18.</p>
+<p><strong>Your choices</strong>: withdraw AI consent, clear chat, delete keys, uninstall. We hold no data about you, so there is nothing to export or erase on our side.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: support@moonsss.com</p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：TidyEdge 无账号、无广告、无统计、无崩溃上报 SDK。你创建的内容只存在本机。我们不运营服务器，也收不到你的数据。</p>
+<p><strong>仅存本机</strong>：自选、分组、备注、持仓（你录入或导入的每一笔，不发送到任何地方，不进简报和 AI 请求）、提醒、跟踪记录、设置、价格/新闻/财报/市场读数缓存、AI 对话记录（如用）。你填的 key（Twelve Data、Finnhub、FRED、AI 服务商）经加密存储放在 Android Keystore，不写进任何文件。Android 备份已关闭，卸载即删除。</p>
+<p><strong>应用从你的设备直接发起的请求（HTTPS）</strong></p>
+<ul>
+<li>Yahoo Finance（query1/query2.finance.yahoo.com、fc.yahoo.com；仅当你在设置里选了 Yahoo，任何版本都不预选）：股票代码，用于日线价格、延迟报价、新闻搜索、财报日期与预期。选“先不用”或 Finnhub 时不会连接 Yahoo。</li>
+<li>Twelve Data（api.twelvedata.com；仅当你填了自己的免费 key）：股票代码和起止日期，用于日线价格；key 仅放在发往 api.twelvedata.com 的请求头。保存 key 时应用先取一只股票的价格试一下，被服务拒绝的 key 不会保存；在设置里选“先不用”会删除已存的 key。</li>
+<li>Google News RSS（news.google.com）：股票代码或你在新闻搜索输入的词，用于标题。如果你选了 Yahoo 或 Finnhub，它们出错或没有标题时，应用会自动改问 Google News，后台提醒和每日简报也会这样；如果没有选新闻来源（例如只填了 Twelve Data 的价格 key），只在你点“看新闻”之后才请求 Google News。</li>
+<li>SEC EDGAR（efts.sec.gov、data.sec.gov）：股票代码与公司编号，用于公司数据与文件链接；对美国上市公司（基金不请求），所选来源没有下次财报日时，还取它过去的申报列表，从中读出财报公告（8-K Item 2.02）的日期，用来估算下次财报日（界面标明是估算）；选“先不用”作为来源时也会这样。User-Agent 按 SEC 要求写明应用名与联系方式 support@moonsss.com。</li>
+<li>Finnhub（finnhub.io；仅当你选择并填入免费 key）：代码与日期范围，用于财报日期、EPS、公司新闻和延迟报价；key 仅放在发往 finnhub.io 的请求头。</li>
+<li>FRED，圣路易斯联储（api.stlouisfed.org），仅当你保存了自己的免费 FRED 密钥时（设置 > 数据来源）：几条公开数据序列的编号（标普 500、10 年期美债收益率、VIX、美元指数等）、所取时段的起始日期和你的密钥，用于市场页和（如果你打开了）每日简报：只在保存的副本过期时（每条序列不超过每小时一次）或你刷新市场页时请求。FRED 的接口只接受写在请求地址里的密钥（不能放在请求头），所以它随加密的 HTTPS 请求发往 api.stlouisfed.org；应用的出错信息里不会出现它。没有股票代码，没有其他个人信息。密钥加密保存在你的设备上（Android Keystore），只发给 FRED。没有保存密钥时，应用完全不联系 FRED。</li>
+<li>美联储（www.federalreserve.gov）：含 FOMC 会议日期的固定页面，用于市场日历；没有股票代码，没有个人信息。</li>
+<li>你所选的 AI 服务商（Anthropic 为 api.anthropic.com，兼容服务为你填的地址；仅当你填 key 并在写明接收主机的页面点"同意并继续"后）：股票解读发送代码、最新收盘价、因子读数、规则信号与回测数字、最多 10 条新闻标题、财报与营收数字；聊天发送你输入的消息及模型在应用内查询的数据（自选与收盘价、报价、回测结果、新闻、财报、你的提醒列表）。key 只发给该服务商主机。其收到的内容适用其自身隐私政策；可在设置里撤回同意。</li>
+<li>麦克风（可选）：音频由手机自带语音识别（通常为 Google）处理，应用只收到文字。</li>
+</ul>
+<p>在首次使用页选定数据来源之前（选“先不用，只看示例”也算选定），应用不会发出上述任何请求：不下载价格、新闻或申报文件，界面会说明原因。唯一的例外是你在该页自己粘贴的 Twelve Data key：为了试它，应用向 Twelve Data 取一只股票的价格。跳过该页不记录任何选择，保持不联网。</p>
+<p>每个网络请求都会向接收方暴露你的 IP 地址。我们不发送姓名、邮箱、设备 ID、广告 ID、位置或通讯录。</p>
+<p><strong>权限</strong>：INTERNET；POST_NOTIFICATIONS（提醒）；RECEIVE_BOOT_COMPLETED（重启后保留提醒）；RECORD_AUDIO（仅语音按钮）。后台任务库（Android WorkManager，经 workmanager 插件；在后台做提醒检查、每日简报和小组件刷新）带入：ACCESS_NETWORK_STATE（等有网再查）、WAKE_LOCK（熄屏时让一次检查做完）、FOREGROUND_SERVICE 和 FOREGROUND_SERVICE_SHORT_SERVICE（一次短的后台检查可能短暂以前台服务运行；不录音、不读位置）；通知库带入：VIBRATE（提醒振动）。这些权限都不读取你设备上的数据。</p>
+<p><strong>儿童</strong>：TidyEdge 面向成年人（18 岁以上），不面向儿童或未满 18 岁的未成年人。</p>
+<p><strong>你的选择</strong>：撤回 AI 同意、清除对话、删除 key、卸载。我们不持有你的数据，无需导出或删除。</p>
+<p><strong>变更</strong>：在此页更新并改生效日期。</p>
+<p><strong>联系</strong>：support@moonsss.com</p>
+</section>
+</body>
+</html>
