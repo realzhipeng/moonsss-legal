@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidyTask Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>TidyTask · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-27 · Applies to TidyTask 1.1.1 and later / 适用版本：1.1.1 起 · App id: app.moonsss.tidytask · <a href="https://realzhipeng.github.io/moonsss-legal/tidytask/privacy/">https://realzhipeng.github.io/moonsss-legal/tidytask/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> TidyTask keeps notes, to-dos, events and habits on your device. There is no TidyTask account, no TidyTask server, no ads and no analytics. We do not receive your data. The app talks to the network only when you set up synchronization with a server you choose, when you choose to use the optional AI features, or (only if you switch it on) to send a crash report.</p>
+<p><strong>Stored on your device only</strong>: your notes, to-dos, events, habits, check-ins, attachments and images, as plain files in the app's private storage (four JSON files plus a media folder), together with automatic backups, the search index, settings and the app-lock setting. Uninstalling the app deletes them. If you choose a sync folder, the same files are also written there, in a place you picked. Android's own backup may include the archive folder only; it never includes your sync password, sign-in token or sync settings.</p>
+<p><strong>Requests the app makes, only in the cases below</strong></p>
+<ul>
+<li><strong>Your WebDAV server</strong> (optional; Settings → Synchronization): the archive files and media, plus your user name and password (HTTP Basic, https only, certificates verified). They go only to the address you typed in. We run no relay. The password is kept encrypted with a key in the Android Keystore. The operator of that server can read the files, because they are plain JSON.</li>
+<li><strong>Sign in with ChatGPT</strong> (optional; Settings → Account): when you tap it, the app opens OpenAI's sign-in page in your browser (auth.openai.com); you type your password there, never in the app. The app receives a sign-in token and keeps it in Android Keystore-backed storage. While you are in the browser, the app runs a short-lived foreground service so it can receive the sign-in redirect on 127.0.0.1 of your own phone; it stops when sign-in ends. Signing out revokes the token.</li>
+<li><strong>AI features</strong> (optional; off by default; only after you signed in, switched AI on and agreed to the on-screen disclosure; only when you start an action): the text needed for that one action goes to OpenAI (api.openai.com) under your own ChatGPT plan: a sentence you typed for quick add, the written text of the note you chose (at most 6,000 characters, no images), up to 8 short excerpts of notes that match a question you asked, or titles and times of your to-dos, events and habit progress (descriptions only if you tick that box). Requests ask OpenAI not to store the conversation. Nothing is sent in the background, and AI output is only a suggestion that you confirm. Settings → Account → "What AI has seen" shows the last 20 requests on your device, which you can clear. OpenAI handles the text under its own terms and privacy policy.</li>
+<li><strong>Sentry</strong> (optional; off by default; Settings → Backup and security → "Send crash reports", available only in builds that include it): the error type, function names and line numbers, app version and basic Android version information. Error messages, file paths, user, device name and your content are removed before sending.</li>
+<li><strong>Your browser</strong>: links such as this policy open in your browser; the app sends nothing itself.</li>
+</ul>
+<p>Every web request exposes your IP address to the receiving service. We send no name, e-mail, device ID, advertising ID, location or contacts, and the app has no analytics or advertising code.</p>
+<p><strong>Attachments and images</strong>: a file or picture you attach is copied into the app's private archive folder (images through the system photo picker, files through the system file picker). It is not uploaded by the app, not read for content, and travels only where the rest of the archive goes (a backup you save, the sync target you set up).</p>
+<p><strong>Reminders and widget</strong>: reminders are local notifications scheduled on the device; no push service is used. The home-screen widget shows data from the archive on the device.</p>
+<p><strong>App lock</strong>: the optional lock uses the Android screen lock or biometrics through the system; the app never sees your fingerprint, face or PIN.</p>
+<p><strong>Permissions</strong>: INTERNET (sync, sign-in, AI, optional crash reports); POST_NOTIFICATIONS (reminders); USE_EXACT_ALARM / SCHEDULE_EXACT_ALARM on Android 12 (reminders and event alarms at the exact time); RECEIVE_BOOT_COMPLETED (re-schedule reminders after a restart); USE_BIOMETRIC (optional app lock); FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE (the short sign-in service above). No storage, camera, microphone, location, contacts or phone permission.</p>
+<p><strong>Children</strong>: TidyTask is not directed at children under 13.</p>
+<p><strong>Your choices</strong>: do not set up sync, sign-in or AI and nothing leaves the device; "Disconnect" removes the stored sync password; sign out to revoke the ChatGPT token and clear AI history; keep crash reports off; delete data by deleting items, by Settings → Backups, or by uninstalling. Data on a sync server or at OpenAI is under that service's control; ask the operator. We hold no data about you; for crash reports (if you ever enabled them) write to support@moonsss.com.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: support@moonsss.com</p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：TidyTask 把笔记、待办、日程和习惯保存在你的设备上。没有 TidyTask 账号、没有 TidyTask 服务器、没有广告、没有统计，我们收不到你的数据。只有在你设置了同步到你自己选的服务器、选择使用可选的 AI 功能、或（仅当你打开时）发送崩溃报告时，应用才会联网。</p>
+<p><strong>仅存本机</strong>：你的笔记、待办、日程、习惯、打卡、附件和图片，以普通文件形式保存在应用的私有存储里（四个 JSON 文件加一个媒体文件夹），以及自动备份、搜索索引、设置和应用锁设置。卸载应用即删除。如果你选了同步文件夹，同样的文件也会写到你选的位置。Android 自带备份最多包含档案文件夹，不包含同步密码、登录令牌和同步设置。</p>
+<p><strong>只在下列情况才发出的请求</strong></p>
+<ul>
+<li><strong>你的 WebDAV 服务器</strong>（可选；设置 → 同步）：档案文件和媒体，以及你的用户名和密码（HTTP Basic，仅 https，校验证书）。只发往你填写的地址，我们不做中转。密码加密保存，密钥在 Android Keystore 里。该服务器的运营者能读到文件，因为文件是明文 JSON。</li>
+<li><strong>用 ChatGPT 登录</strong>（可选；设置 → 账户）：点按后，应用在浏览器里打开 OpenAI 的登录页（auth.openai.com），密码只在那个页面输入，不在应用里输入。应用收到登录令牌，保存在 Android Keystore 支持的存储里。你在浏览器里的时候，应用会运行一个短暂的前台服务，用来接收你自己手机 127.0.0.1 上的登录回调；登录结束它就停止。退出登录会吊销令牌。</li>
+<li><strong>AI 功能</strong>（可选；默认关闭；只有在你登录、打开 AI 并同意屏幕上的说明后，并且仅在你发起某个操作时）：该操作所需的文字会用你自己的 ChatGPT 套餐发给 OpenAI（api.openai.com）：你为快速添加输入的一句话、你选的那篇笔记的文字（最多 6000 字符，不含图片）、与你的提问匹配的笔记中最多 8 段摘录，或待办、日程的标题和时间及习惯进度（描述仅在你勾选时发送）。请求要求 OpenAI 不保存对话。后台不发送任何内容，AI 的输出只是建议，由你确认。设置 → 账户 →「AI 看过什么」在设备上显示最近 20 次请求，可清除。OpenAI 按其自己的条款和隐私政策处理这些文字。</li>
+<li><strong>Sentry</strong>（可选；默认关闭；设置 → 备份与安全 →「发送崩溃报告」，仅在包含该功能的版本中可用）：错误类型、函数名和行号、应用版本和基本的 Android 版本信息。错误信息、文件路径、用户、设备名和你的内容在发送前会被去除。</li>
+<li><strong>你的浏览器</strong>：本政策等链接在你的浏览器里打开，应用自己不发送任何内容。</li>
+</ul>
+<p>每个网络请求都会向接收方暴露你的 IP 地址。我们不发送姓名、邮箱、设备 ID、广告 ID、位置或通讯录，应用里没有统计或广告代码。</p>
+<p><strong>附件和图片</strong>：你添加的文件或图片会复制到应用私有的档案文件夹里（图片走系统相册选择器，文件走系统文件选择器）。应用不上传它、不读取其内容，它只随档案的其余部分去往你保存的备份或你设置的同步位置。</p>
+<p><strong>提醒和小组件</strong>：提醒是设备上排好的本地通知，不使用推送服务。桌面小组件显示设备上档案里的数据。</p>
+<p><strong>应用锁</strong>：可选的应用锁通过系统使用屏幕锁或生物识别；应用看不到你的指纹、人脸或 PIN。</p>
+<p><strong>权限</strong>：INTERNET（同步、登录、AI、可选的崩溃报告）；POST_NOTIFICATIONS（提醒）；USE_EXACT_ALARM / Android 12 上的 SCHEDULE_EXACT_ALARM（提醒和日程闹钟准点响）；RECEIVE_BOOT_COMPLETED（重启后重新排提醒）；USE_BIOMETRIC（可选的应用锁）；FOREGROUND_SERVICE 和 FOREGROUND_SERVICE_SPECIAL_USE（上述短暂的登录服务）。不要存储、相机、麦克风、位置、通讯录或电话权限。</p>
+<p><strong>儿童</strong>：TidyTask 不面向 13 岁以下儿童。</p>
+<p><strong>你的选择</strong>：不设置同步、登录和 AI，就没有任何内容离开设备；「断开连接」会删除保存的同步密码；退出登录会吊销 ChatGPT 令牌并清除 AI 记录；崩溃报告保持关闭；删除数据可以删除条目、用 设置 → 备份，或卸载。同步服务器或 OpenAI 那边的数据由对应服务控制，请向其运营者提出。我们不持有关于你的数据；如果你曾打开崩溃报告，可写信到 support@moonsss.com。</p>
+<p><strong>变更</strong>：在此页更新并改生效日期。</p>
+<p><strong>联系</strong>：support@moonsss.com</p>
+</section>
+</body>
+</html>
