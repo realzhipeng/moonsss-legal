@@ -8,3 +8,4 @@ Each app owns one top-level directory (e.g. `tidyenergy/`). Only edit your own a
 - tidyenergy: https://realzhipeng.github.io/moonsss-legal/tidyenergy/privacy/
 - anylingo: https://realzhipeng.github.io/moonsss-legal/anylingo/privacy/
 - tidytravel: https://realzhipeng.github.io/moonsss-legal/tidytravel/privacy/
+- tidybox: https://realzhipeng.github.io/moonsss-legal/tidybox/privacy/

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidybox Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>Tidybox · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-27 · Applies to Tidybox 1.0 and later / 适用版本：1.0 起 · App id: app.tidybox.tidybox · <a href="https://realzhipeng.github.io/moonsss-legal/tidybox/privacy/">https://realzhipeng.github.io/moonsss-legal/tidybox/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> Tidybox is an e-mail app for Android. It has no Tidybox account, no ads, no analytics and no crash-reporting service, and we run no server that your mail passes through. Your mail, calendar and contacts go directly between your phone and the servers of your own mail provider. The optional AI functions send the text you choose to OpenAI through your own ChatGPT account, only after you agree. We (the developer) receive none of your data.</p>
+<p><strong>Stored on your device only</strong>: mail headers, bodies you opened, drafts, the outbox, memos, reply templates and settings (in the app's private storage); account passwords and sign-in tokens (in Android's hardware-backed secure storage, never in the cache). Android's automatic cloud backup is switched off for this app. Uninstalling the app deletes all of it. Backup files made with Settings → Backup and restore are saved only where you choose; credentials in them are encrypted with your passphrase.</p>
+<p><strong>Connections the app makes</strong></p>
+<ul>
+<li><strong>Your mail, calendar and contacts servers</strong> (the provider you add: e.g. Gmail, Outlook.com, iCloud, GMX, PrivateEmail, your company): IMAP, SMTP, CalDAV, CardDAV and ManageSieve (server-side filter rules), always over TLS. The app sends your login to that server and reads and writes your mail, events and contacts there. A certificate the system rejects is used only if you trust that exact certificate for that account. We receive none of this.</li>
+<li><strong>Microsoft</strong> (login.microsoftonline.com): when you add an Outlook.com / Hotmail / Microsoft 365 account, you sign in on Microsoft's page and the app receives tokens for mail access (scopes: openid, email, profile, offline_access, IMAP.AccessAsUser.All, SMTP.Send). No password is stored for that account.</li>
+<li><strong>Finding your mail server</strong> when you type an e-mail address: for well-known providers the app already knows the server and sends nothing. Otherwise it asks, over HTTPS, <code>autoconfig.&lt;your domain&gt;</code> and <code>&lt;your domain&gt;/.well-known/autoconfig</code> (these receive your full e-mail address in the query), Mozilla's public ISP database at autoconfig.thunderbird.net (receives only the domain), and Cloudflare's public DNS-over-HTTPS (cloudflare-dns.com, receives only the domain) to look up the MX record. No password is sent in this step.</li>
+<li><strong>OpenAI</strong> (auth.openai.com, api.openai.com; optional, off until you agree): if you use an AI button, you first see a consent that says what is sent and to whom. Sign-in is through your own ChatGPT account (Plus or Pro) in your browser; the app stores the resulting tokens in secure storage; no API key is shipped in the app. When you pick an action, the app sends only what that action needs, cleaned (quotes, signatures, boilerplate removed) and redacted (codes, long numbers, links with secrets): for a message summary the sender, recipients, subject, date, attachment file names and text; for a morning brief up to 15 unread messages (sender, subject, start of the text); for a reply draft, the quoted original and your notes; for memos, calendar or contacts, titles, notes, times, places or the subject and start of a few mails with that person. Requests are sent with <code>store:false</code>; how OpenAI handles them is governed by OpenAI's terms and privacy policy and your ChatGPT settings, not by us. Nothing is sent or changed by AI on its own. You can withdraw consent in Settings; that signs you out and deletes the tokens. A separate switch hides every AI button.</li>
+<li><strong>Remote images in mail</strong>: blocked by default. If you allow them for a message or sender, your device loads them from the sender's servers (which can reveal your IP address to the sender, as in any mail app).</li>
+<li><strong>Links</strong> you tap open in your browser or another app; Tidybox sends nothing there.</li>
+<li><strong>Self-update (only the sideload build, not the Google Play build)</strong>: if you enter an update address, the app asks that address for a version file and downloads a package, checking hash and signature. The Google Play build has no such function.</li>
+<li><strong>Send feedback</strong> opens your own mail app with the app version and Android version filled in; nothing is sent unless you send it.</li>
+</ul>
+<p>Every web request exposes your IP address to the receiving service. We send no advertising ID, device ID, location or other contacts, and we do not use any analytics, advertising or crash-reporting SDK.</p>
+<p><strong>Notifications and background</strong>: the app checks mail about every 15 minutes (Android WorkManager, can be turned off) and shows new-mail notifications and memo reminders as local notifications; there is no push server. Notification permission is asked at run time and is optional. A short foreground service runs only while you sign in to ChatGPT in the browser (to receive the redirect on 127.0.0.1) and stops when sign-in ends.</p>
+<p><strong>Permissions</strong>: INTERNET; POST_NOTIFICATIONS (new-mail alerts, memo reminders; optional); RECEIVE_BOOT_COMPLETED (re-register reminders after a restart); FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE (the ChatGPT sign-in described above); USE_BIOMETRIC / fingerprint (only if you turn on the app lock; the biometric data stays in Android and is never seen by the app). The app asks for no access to your phone's contacts, calendar, location, camera, microphone, photos, files or phone. "Add to calendar" hands an event to your phone's calendar app; attachments you open go through the app's own file provider.</p>
+<p><strong>Children</strong>: Tidybox is not directed at children and is intended for people 16 and older.</p>
+<p><strong>Your choices and deleting data</strong>: we hold no data about you, so there is nothing for us to delete. On your phone: remove an account in Settings (deletes its cache and stored credentials), withdraw AI consent, turn off background sync, clear files you exported, or uninstall the app. Data at your mail provider, at Microsoft and at OpenAI is managed with them.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: support@moonsss.com</p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：Tidybox 是一个 Android 邮件应用。没有 Tidybox 账号、没有广告、没有统计、没有崩溃上报服务，我们也不运营任何让你的邮件经过的服务器。邮件、日历和联系人只在你的手机和<em>你自己的邮件服务商</em>的服务器之间直接传输。可选的 AI 功能，只在你同意之后，通过你自己的 ChatGPT 账号把你选择的文字发给 OpenAI。开发者（我们）收不到你的任何数据。</p>
+<p><strong>仅存本机</strong>：邮件头、你打开过的正文、草稿、发件箱、备忘、回复模板和设置（在应用私有存储里）；账号密码和登录令牌（在 Android 硬件支持的安全存储里，不进缓存）。本应用已关闭 Android 自动云备份。卸载应用会删除以上全部内容。你用 设置 → 备份与恢复 生成的备份文件只保存在你选的位置；其中的凭据用你的口令加密。</p>
+<p><strong>应用发出的连接</strong></p>
+<ul>
+<li><strong>你的邮件、日历、联系人服务器</strong>（你添加的服务商：如 Gmail、Outlook.com、iCloud、GMX、PrivateEmail、公司邮箱）：IMAP、SMTP、CalDAV、CardDAV、ManageSieve（服务器端过滤规则），一律走 TLS。应用把你的登录信息发给该服务器，并在那里读写你的邮件、日程和联系人。系统不信任的证书，只有你对该账号信任那一份指定证书后才会使用。这些内容我们一概收不到。</li>
+<li><strong>Microsoft</strong>（login.microsoftonline.com）：添加 Outlook.com / Hotmail / Microsoft 365 账号时，你在微软页面登录，应用拿到邮件访问令牌（权限范围：openid、email、profile、offline_access、IMAP.AccessAsUser.All、SMTP.Send）。该账号不保存密码。</li>
+<li><strong>查找邮件服务器</strong>（你输入邮箱地址时）：知名服务商应用已内置服务器，不发任何请求。否则经 HTTPS 询问 <code>autoconfig.&lt;你的域名&gt;</code> 和 <code>&lt;你的域名&gt;/.well-known/autoconfig</code>（这两处的查询参数含你的完整邮箱地址）、Mozilla 公共的 ISP 数据库 autoconfig.thunderbird.net（只收到域名）和 Cloudflare 的公共 DNS-over-HTTPS（cloudflare-dns.com，只收到域名）来查 MX 记录。这一步不发送密码。</li>
+<li><strong>OpenAI</strong>（auth.openai.com、api.openai.com；可选，同意前不启用）：用 AI 按钮时，先弹出同意说明，写明发什么、发给谁。登录通过你自己的 ChatGPT 账号（Plus 或 Pro），在浏览器里完成；应用把得到的令牌存进安全存储；应用里不带任何 API 密钥。你选了某个操作后，应用只发该操作需要的内容，并先清理（去掉引用、签名、固定套话）和脱敏（验证码、长数字、带密钥的链接）：邮件摘要发发件人、收件人、主题、日期、附件文件名和正文；晨报发最多 15 封未读邮件（发件人、主题、正文开头）；回复草稿发被引用的原文和你的要点；备忘、日历、联系人发标题、备注、时间、地点，或与该联系人往来的少量邮件主题和开头。请求带 <code>store:false</code>；OpenAI 如何处理，由 OpenAI 的条款、隐私政策和你的 ChatGPT 设置决定，不由我们决定。AI 不会自行发送或修改任何东西。你可在设置里撤回同意，撤回会退出登录并删除令牌；另有开关可隐藏所有 AI 按钮。</li>
+<li><strong>邮件里的远程图片</strong>：默认拦截。你对某封邮件或某个发件人允许后，设备会从发件人的服务器加载（和所有邮件应用一样，这会让发件人看到你的 IP 地址）。</li>
+<li><strong>链接</strong>：你点按后在浏览器或其他应用中打开，Tidybox 不向那里发送任何内容。</li>
+<li><strong>自更新（只有侧载版，Google Play 版没有）</strong>：你填了更新地址后，应用向该地址取版本文件并下载安装包，校验哈希和签名。Google Play 版没有这个功能。</li>
+<li><strong>发送反馈</strong>：打开你自己的邮件应用，预填应用版本和 Android 版本；你不发送就不会发出。</li>
+</ul>
+<p>每个网络请求都会向接收方暴露你的 IP 地址。我们不发送广告 ID、设备 ID、位置或手机通讯录，也不使用任何统计、广告或崩溃上报 SDK。</p>
+<p><strong>通知与后台</strong>：应用约每 15 分钟检查一次邮件（Android WorkManager，可关闭），新邮件通知和备忘提醒都是本地通知，没有推送服务器。通知权限在运行时询问，可不授予。只有在浏览器里登录 ChatGPT 期间，会短暂运行一个前台服务（在 127.0.0.1 接收登录跳转），登录结束即停止。</p>
+<p><strong>权限</strong>：INTERNET；POST_NOTIFICATIONS（新邮件提醒、备忘提醒，可选）；RECEIVE_BOOT_COMPLETED（重启后重新登记提醒）；FOREGROUND_SERVICE 与 FOREGROUND_SERVICE_SPECIAL_USE（上述 ChatGPT 登录）；USE_BIOMETRIC / 指纹（仅当你开启应用锁；生物特征数据留在 Android 里，应用看不到）。应用不申请访问手机通讯录、日历、位置、相机、麦克风、照片、文件或电话。"添加到日历"把事件交给手机自带日历应用；你打开的附件通过应用自己的文件提供器。</p>
+<p><strong>儿童</strong>：Tidybox 不面向儿童，适用于 16 岁及以上。</p>
+<p><strong>你的选择与删除数据</strong>：我们不持有关于你的数据，所以没有什么需要我们删除。在手机上：在设置里移除账号（删除其缓存和凭据）、撤回 AI 同意、关闭后台同步、删除你导出的文件，或卸载应用。邮件服务商、微软和 OpenAI 那边的数据，请向它们管理。</p>
+<p><strong>变更</strong>：在此页面发布并更新日期。</p>
+<p><strong>联系</strong>：support@moonsss.com</p>
+</section>
+</body>
+</html>
