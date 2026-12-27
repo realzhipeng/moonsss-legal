@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidymedia Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>Tidymedia · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-27 · Applies to Tidymedia 0.4.3 and later / 适用版本：0.4.3 起 · App id: app.moonsss.tidymedia · <a href="https://realzhipeng.github.io/moonsss-legal/tidymedia/privacy/">https://realzhipeng.github.io/moonsss-legal/tidymedia/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> Tidymedia is a remote control for media servers that <em>you</em> run yourself (a Tidymedia backend with Prowlarr, qBittorrent, Emby and a TMDB key). The app has no account, no ads, no analytics and no crash-reporting service. We run no server for it and receive none of your data. Everything the app does goes to the backend address you enter, and nowhere else.</p>
+<p><strong>Stored on your device only</strong>: the backend address, the access token (in the Android Keystore through secure storage) and small display preferences (list or card view, last filters, which settings cards are open, search history of the music page). Android backup is off. Uninstalling the app deletes all of it.</p>
+<p><strong>Requests the app makes, only to the backend address you entered</strong></p>
+<ul>
+<li>What you do in the app reaches your backend: searches, the titles you open, favourites, the releases you choose to download, follow and request lists, pairing of devices, and the settings you change. The token is sent in a request header.</li>
+<li>Posters, backdrops and library images are loaded from your backend (it fetches them from TMDB and your Emby server); the app does not contact TMDB or Emby directly.</li>
+<li>Your backend, which you operate, talks to TMDB, Prowlarr, qBittorrent, Emby and, for the music pages, public music-data services. Those services see the requests your backend sends. That is outside the app and outside our control; see the privacy policies of the services you configure.</li>
+<li>The backend address may use plain http: home networks and Tailscale addresses usually have no certificate. Use https or a private network (LAN, VPN, Tailscale) when the traffic leaves your home.</li>
+</ul>
+<p><strong>Notifications</strong>: if you leave "System notifications" on, a small foreground service keeps a connection to <em>your</em> backend open to learn about finished downloads, new episodes and low disk space, and shows them as local notifications. No push service (no Firebase / Google messaging) is involved and nothing is sent to us. Turn it off in Settings &gt; Notifications and the service stops.</p>
+<p><strong>Links you open</strong>: trailers, TMDB and IMDb pages open in your browser or another app; their policies apply.</p>
+<p><strong>Demo mode</strong>: the built-in demo shows sample data stored in the app. It makes no network request.</p>
+<p><strong>Permissions</strong>: INTERNET (talk to your backend); POST_NOTIFICATIONS (show notifications, asked when you turn them on); FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE (the notification connection above); RECEIVE_BOOT_COMPLETED (restart that connection after a reboot or app update). No location, contacts, camera, microphone, photos, files or accounts.</p>
+<p><strong>Children</strong>: Tidymedia is not directed at children under 13.</p>
+<p><strong>Your choices</strong>: do not enter a backend and the app contacts nothing; turn notifications off; clear the app's storage or uninstall to delete everything the app holds. We hold no data about you, so there is nothing to request from us.</p>
+<p><strong>Responsible use</strong>: Tidymedia contains no films, shows or music and provides no content, indexer or tracker lists. You are responsible for what you search for and download; only download material you have the right to.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: support@moonsss.com</p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：Tidymedia 是<em>你自己</em>运行的媒体服务（Tidymedia 后端，加上 Prowlarr、qBittorrent、Emby 和 TMDB 密钥）的遥控器。应用没有账号、没有广告、没有统计，也没有崩溃上报服务。我们不为它运营服务器，也收不到你的任何数据。应用的所有网络请求只发往你填写的后端地址，不发往别处。</p>
+<p><strong>仅存本机</strong>：后端地址、访问令牌（通过安全存储放在 Android Keystore 里）和少量显示偏好（列表或卡片视图、上次的筛选、设置卡片的展开状态、音乐页搜索历史）。Android 备份已关闭。卸载应用即全部删除。</p>
+<p><strong>应用发出的请求，只发往你填写的后端地址</strong></p>
+<ul>
+<li>你在应用里做的事会发到你的后端：搜索、打开的影视条目、收藏、你选择下载的资源、关注和点播列表、设备配对，以及你修改的设置。令牌放在请求头里。</li>
+<li>海报、剧照和媒体库图片都从你的后端加载（后端再向 TMDB 和你的 Emby 取图）；应用不直接联系 TMDB 或 Emby。</li>
+<li>由你运营的后端会联系 TMDB、Prowlarr、qBittorrent、Emby，音乐页还会联系公开的音乐数据服务。这些服务看到的是后端发出的请求，在应用之外，也不在我们控制之内；请查看你所配置服务各自的隐私政策。</li>
+<li>后端地址可以是明文 http：家庭局域网和 Tailscale 地址通常没有证书。流量要离开家庭网络时，请用 https 或私有网络（局域网、VPN、Tailscale）。</li>
+</ul>
+<p><strong>通知</strong>：如果保持“系统通知”开启，一个小的前台服务会保持与<em>你的</em>后端的连接，获知下载完成、新剧集和磁盘快满，并以本地通知显示。不使用任何推送服务（没有 Firebase / Google 消息推送），也不向我们发送任何内容。在 设置 &gt; 通知 里关闭，服务即停止。</p>
+<p><strong>你打开的链接</strong>：预告片、TMDB 和 IMDb 页面会在浏览器或其他应用中打开，适用它们自己的政策。</p>
+<p><strong>演示模式</strong>：内置演示显示存放在应用里的示例数据，不发出任何网络请求。</p>
+<p><strong>权限</strong>：INTERNET（连接你的后端）；POST_NOTIFICATIONS（显示通知，在你打开通知时才询问）；FOREGROUND_SERVICE 和 FOREGROUND_SERVICE_SPECIAL_USE（上述通知连接）；RECEIVE_BOOT_COMPLETED（重启或应用更新后恢复该连接）。没有位置、通讯录、相机、麦克风、照片、文件或账号权限。</p>
+<p><strong>儿童</strong>：Tidymedia 不面向 13 岁以下儿童。</p>
+<p><strong>你的选择</strong>：不填后端，应用就不联系任何地方；可以关闭通知；清除应用数据或卸载即删除应用保存的全部内容。我们不持有任何关于你的数据，因此没有什么需要向我们申请删除。</p>
+<p><strong>合理使用</strong>：Tidymedia 不含电影、剧集或音乐，不提供任何内容、索引器或 tracker 列表。搜索和下载什么由你自己负责；只下载你有权获取的内容。</p>
+<p><strong>变更</strong>：在此页面发布并更新日期。</p>
+<p><strong>联系</strong>：support@moonsss.com</p>
+</section>
+</body>
+</html>
