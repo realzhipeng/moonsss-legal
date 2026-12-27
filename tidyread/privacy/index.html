@@ -24,14 +24,15 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <body>
 <main>
 <h1>Privacy policy / 隐私政策 — TidyRead (tidyread)</h1>
-<p class="meta"><em>Last updated / 更新日期: 2026-12-26 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/</a></em></p>
+<p class="meta"><em>Last updated / 更新日期: 2026-12-27 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/</a></em></p>
 <nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
 <section id="en" lang="en"><h2>English</h2>
 <p><strong>Who we are.</strong> TidyRead ("the app", package <code>app.moonsss.tidyread</code>) is a reader and library for EPUB, TXT and PDF books. Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
-<p><strong>In short.</strong> Your books, shelf, reading progress, bookmarks, annotations, reading settings and AI analysis results are stored <strong>on your device</strong>. There are no accounts. The app contains no advertising, analytics, tracking or crash-reporting SDK. Three optional features can send data off the device, and <strong>each works only after you set it up</strong>: sync to your own server, AI features with your own OpenRouter key, and book discovery.</p>
+<p><strong>In short.</strong> Your books, shelf, reading progress, bookmarks, highlights and notes, reading statistics, reading settings and AI analysis results are stored <strong>on your device</strong>. There are no accounts. The app contains no advertising, analytics, tracking or crash-reporting SDK. Three optional features can send data off the device, and <strong>each works only after you set it up</strong>: sync to your own server, AI features with your own OpenRouter key, and book discovery.</p>
 <h3>What the app stores on your device</h3>
 <ul>
-<li>The book files you import, your shelf and categories, reading progress, bookmarks, annotations, the trash, and your reading settings.</li>
+<li>The book files you import, your shelf and categories, reading progress, bookmarks, your highlights and the notes you attach to them, the trash, and your reading settings.</li>
+<li>Reading statistics: how long and how much you read, per book and per hour of the day. They stay on the device and are never synced; they leave it only inside a backup file you create yourself (see below).</li>
 <li>If you use AI: the chapter analyses (summaries, characters, plot, terms) and your conversations about each book.</li>
 <li>If you use Discover: a short-lived cache of book lists and AI picks.</li>
 <li>Your API keys and sync token, in the system secure storage (Android Keystore-backed storage / iOS Keychain). On Android they are excluded from cloud backup and device transfer.</li>
@@ -39,7 +40,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>The developer has no access to any of this. The app does not collect your name, e-mail, location, contacts or any advertising identifier.</p>
 <h3>What leaves your device, and only if you choose it</h3>
 <ol>
-<li><strong>Sync to your own server (optional).</strong> Sync starts only after you enter a server address and a device token in Settings. The app then sends your shelf, categories, reading progress, bookmarks, annotations, AI analysis results and the book files themselves to <em>that</em> server, and receives them back on your other devices. The developer does not run this server, has no access to it and cannot see the data; whoever runs the server controls it. The token is kept in secure storage and sent only to that server. Clear the address and token in Settings to stop syncing.</li>
+<li><strong>Sync to your own server (optional).</strong> Sync starts only after you enter a server address and a device token in Settings. The app then sends your shelf, categories, reading progress, bookmarks, highlights and notes, AI analysis results and the book files themselves to <em>that</em> server, and receives them back on your other devices. Reading statistics are not sent. The developer does not run this server, has no access to it and cannot see the data; whoever runs the server controls it. The token is kept in secure storage and sent only to that server. Clear the address and token in Settings to stop syncing.</li>
 <li><strong>AI features (optional, bring your own key).</strong> Analysis of a book, chatting about a book, and AI book picks work only after you paste your own <a href="https://openrouter.ai/keys">OpenRouter</a> key in the app's AI settings. The key is kept in secure storage and sent only to <code>openrouter.ai</code>, as the authorization header. Without a key nothing is sent.
 <ul>
 <li><em>Analysis and chat:</em> passages of the book's chapter text (for chat, the passages most relevant to your question and, if the spoiler guard is on, only what you have read so far), together with your questions and the conversation so far, are sent to OpenRouter and the model you chose. Each chapter is analysed once and the result is cached on your device. PDF books are not analysed.</li>
@@ -48,6 +49,8 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 </ul></li>
 <li><strong>Book discovery (optional).</strong> The Discover tab fetches book metadata (titles, authors, covers, ratings) directly from third-party services: <a href="https://hardcover.app">Hardcover</a> (<code>api.hardcover.app</code>), <a href="https://openlibrary.org">Open Library</a> (<code>openlibrary.org</code>, <code>covers.openlibrary.org</code>), <a href="https://books.google.com">Google Books</a> (<code>www.googleapis.com</code>) and <a href="https://anilist.co">AniList</a> (<code>graphql.anilist.co</code>). The app sends only the search words you type, category or subject, and sort and filter parameters. It does not send your books, notes, reading data or any account information. Hardcover needs a token and Google Books needs an API key that you enter yourself; they are kept in secure storage and sent only to the matching service; a source without a key is not queried. Like any network request, these services see your device's IP address and the request time, and Open Library receives the contact address <code>support@moonsss.com</code> in the User-Agent header. Each service has its own privacy policy. Opening a book's web page launches your browser.</li>
 </ol>
+<h3>Backup files you create</h3>
+<p>Settings → Backup &amp; restore writes one ZIP file that you save wherever you choose. It contains your library data, categories, reading progress, bookmarks, highlights and notes, reading statistics and selected settings, and the book files only if you tick that option. The app does not send this file anywhere, and API keys and sync tokens are never put in it. Anyone who gets the file can read what is in it, so keep it as carefully as your books and notes.</p>
 <h3>Permissions</h3>
 <p>The Android app declares one permission:</p>
 <ul>
@@ -56,7 +59,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>The app does not request storage, photo, camera, microphone, location, contacts or notification permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for an EPUB, PDF or TXT file and pick TidyRead; the app only reads the files you pick or send to it.</p>
 <h3>Your choices, retention and deletion</h3>
 <ul>
-<li>Data stays on the device until you delete it. Uninstalling the app deletes the local data. Delete books, bookmarks and annotations in the app; clear a conversation in the AI panel.</li>
+<li>Data stays on the device until you delete it. Uninstalling the app deletes the local data. Delete books, bookmarks, highlights and notes in the app; clear a conversation in the AI panel. Backup files you saved are yours to delete.</li>
 <li>Settings → Discover → "Clear Discover cache" removes cached lists and AI picks. You can remove your OpenRouter key, Hardcover token, Google key or sync token in the matching settings at any time.</li>
 <li>Data on your own sync server is managed by you or whoever runs that server. Data held by OpenRouter, model providers and the discovery services is governed by their own policies; we cannot delete it.</li>
 </ul>
@@ -71,10 +74,11 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 </section>
 <section id="zh" lang="zh-CN"><h2>中文</h2>
 <p><strong>我们是谁。</strong> TidyRead（以下简称"应用"，包名 <code>app.moonsss.tidyread</code>）是一款支持 EPUB、TXT、PDF 的阅读与书库应用。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
-<p><strong>一句话。</strong> 你的书、书架、阅读进度、书签、批注、阅读设置和 AI 分析结果都<strong>保存在你的设备上</strong>。没有账号体系。应用不含广告、统计分析、跟踪或崩溃上报 SDK。有三项可选功能会让数据离开设备，而且<strong>都要你自己设置后才会工作</strong>：同步到你自己的服务器、使用你自己的 OpenRouter 密钥的 AI 功能、书目发现。</p>
+<p><strong>一句话。</strong> 你的书、书架、阅读进度、书签、高亮与笔记、阅读统计、阅读设置和 AI 分析结果都<strong>保存在你的设备上</strong>。没有账号体系。应用不含广告、统计分析、跟踪或崩溃上报 SDK。有三项可选功能会让数据离开设备，而且<strong>都要你自己设置后才会工作</strong>：同步到你自己的服务器、使用你自己的 OpenRouter 密钥的 AI 功能、书目发现。</p>
 <h3>应用在你的设备上保存什么</h3>
 <ul>
-<li>你导入的书籍文件、书架和分类、阅读进度、书签、批注、回收站，以及阅读设置。</li>
+<li>你导入的书籍文件、书架和分类、阅读进度、书签、你的高亮以及附在高亮上的笔记、回收站，以及阅读设置。</li>
+<li>阅读统计：你读了多久、读了多少，按书和按一天中的小时记录。它们只留在设备上，不会同步；只有写进你自己创建的备份文件时才会离开设备（见下文）。</li>
 <li>如果使用 AI：各章节的分析结果（摘要、人物、情节、术语）和你关于每本书的对话。</li>
 <li>如果使用发现页：书单和 AI 推荐的短期缓存。</li>
 <li>你的 API 密钥和同步令牌，存放在系统安全存储中（Android 的 Keystore 支持存储 / iOS 钥匙串）。在 Android 上它们不会进入云备份和设备迁移。</li>
@@ -82,7 +86,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>开发者无法访问这些内容。应用不收集你的姓名、邮箱、位置、通讯录，也不收集广告标识。</p>
 <h3>哪些数据会离开设备（仅当你选择时）</h3>
 <ol>
-<li><strong>同步到你自己的服务器（可选）。</strong> 只有在设置里填写服务器地址和设备令牌后才会同步。之后应用会把书架、分类、阅读进度、书签、批注、AI 分析结果以及书籍文件本身发送到<em>该</em>服务器，并在你的其他设备上取回。开发者不运行这台服务器，无法访问，也看不到其中的数据；服务器由运行它的人掌控。令牌保存在安全存储中，只发给该服务器。在设置里清除地址和令牌即停止同步。</li>
+<li><strong>同步到你自己的服务器（可选）。</strong> 只有在设置里填写服务器地址和设备令牌后才会同步。之后应用会把书架、分类、阅读进度、书签、高亮与笔记、AI 分析结果以及书籍文件本身发送到<em>该</em>服务器，并在你的其他设备上取回。阅读统计不会发送。开发者不运行这台服务器，无法访问，也看不到其中的数据；服务器由运行它的人掌控。令牌保存在安全存储中，只发给该服务器。在设置里清除地址和令牌即停止同步。</li>
 <li><strong>AI 功能（可选，自备密钥）。</strong> 书籍分析、与书聊天和 AI 荐书，只有在你于 AI 设置中填入自己的 <a href="https://openrouter.ai/keys">OpenRouter</a> 密钥后才可用。密钥保存在安全存储中，仅作为授权头发往 <code>openrouter.ai</code>。没有密钥就不会发送任何内容。
 <ul>
 <li><em>分析与聊书：</em> 书中章节文本的片段（聊天时是与你的问题最相关的片段；若开启防剧透，则只包含你已读过的部分），连同你的提问和此前的对话，会发送给 OpenRouter 及你所选的模型。每个章节只分析一次，结果缓存在设备上。PDF 不做分析。</li>
@@ -91,6 +95,8 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 </ul></li>
 <li><strong>书目发现（可选）。</strong> 发现页直接向第三方服务获取书目元数据（书名、作者、封面、评分）：<a href="https://hardcover.app">Hardcover</a>（<code>api.hardcover.app</code>）、<a href="https://openlibrary.org">Open Library</a>（<code>openlibrary.org</code>、<code>covers.openlibrary.org</code>）、<a href="https://books.google.com">Google Books</a>（<code>www.googleapis.com</code>）、<a href="https://anilist.co">AniList</a>（<code>graphql.anilist.co</code>）。应用只发送你输入的检索词、分类或主题、排序与筛选参数，不发送你的书、笔记、阅读数据或任何账号信息。Hardcover 需要令牌、Google Books 需要 API 密钥，均由你自己填写，保存在安全存储中，只发往对应服务；没有密钥的来源不会被查询。和任何网络请求一样，这些服务会看到你设备的 IP 地址和请求时间；Open Library 还会在 User-Agent 里收到联系邮箱 <code>support@moonsss.com</code>。各服务有各自的隐私政策。打开书目网页会启动你的浏览器。</li>
 </ol>
+<h3>你创建的备份文件</h3>
+<p>设置 → 备份与恢复会生成一个 ZIP 文件，保存到你选择的位置。其中包含书库数据、分类、阅读进度、书签、高亮与笔记、阅读统计和部分设置；只有勾选"包含书籍文件"时才会带上书籍本身。应用不会把这个文件发送到任何地方，API 密钥和同步令牌永远不会写入其中。拿到该文件的人可以读取其中内容，请像保管书籍和笔记一样保管它。</p>
 <h3>权限</h3>
 <p>Android 版只声明了一项权限：</p>
 <ul>
@@ -99,7 +105,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>应用不申请存储、相册、相机、麦克风、位置、通讯录或通知权限。书籍通过系统文件选择器导入，或由你对 EPUB、PDF、TXT 文件选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
 <h3>你的选择、数据保留与删除</h3>
 <ul>
-<li>数据一直保留在设备上，直到你删除。卸载应用即删除本地数据。可在应用里删除书籍、书签和批注，在 AI 面板里清空对话。</li>
+<li>数据一直保留在设备上，直到你删除。卸载应用即删除本地数据。可在应用里删除书籍、书签、高亮和笔记，在 AI 面板里清空对话。你保存的备份文件由你自己删除。</li>
 <li>设置 → 发现 →"清除发现缓存"可删除缓存的书单和 AI 推荐。可随时在对应设置里移除 OpenRouter 密钥、Hardcover 令牌、Google 密钥或同步令牌。</li>
 <li>你自己同步服务器上的数据由你或运行该服务器的人管理。OpenRouter、模型提供方和发现来源持有的数据受它们各自政策约束，我们无法删除。</li>
 </ul>
