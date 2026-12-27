@@ -11,3 +11,4 @@ Each app owns one top-level directory (e.g. `tidyenergy/`). Only edit your own a
 - tidybox: https://realzhipeng.github.io/moonsss-legal/tidybox/privacy/
 - tidybot: https://realzhipeng.github.io/moonsss-legal/tidybot/privacy/
 - tidymedia: https://realzhipeng.github.io/moonsss-legal/tidymedia/privacy/
+- tidynote: https://realzhipeng.github.io/moonsss-legal/tidynote/privacy/
