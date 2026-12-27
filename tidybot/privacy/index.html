@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidyBot Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>TidyBot · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-27 · Applies to TidyBot 1.0.0 and later / 适用版本：1.0.0 起 · App id: app.moonsss.tidybot · <a href="https://realzhipeng.github.io/moonsss-legal/tidybot/privacy/">https://realzhipeng.github.io/moonsss-legal/tidybot/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> TidyBot is a chat client for the Orca bot team that runs on a computer <em>you</em> operate. It connects only to the relay server address that you enter. We (moonsss) run no server for it and receive none of your messages, files, voice recordings, addresses or tokens. There is no account with us, no ads, no analytics and no crash-reporting SDK.</p>
+<p><strong>What the app sends, and where.</strong></p>
+<ul>
+<li><strong>Your relay server</strong> (the address, port and token you enter; plain HTTP/WS or, if you switch on "Use HTTPS", HTTPS/WSS): the messages you write, attachments you send (photos, files, voice messages), reactions, edits, deletions, read receipts, typing signals, moments comments and likes, and your token in the request header. The relay is software you install and control; what it stores (a SQLite database and an uploads folder on that computer) is under your control. Plain HTTP is not encrypted: use it only on a trusted home network or VPN, or put the relay behind HTTPS.</li>
+<li><strong>Websites that appear in links</strong> (optional, Settings → Link previews, on by default): when a message contains a link, the app itself fetches the first part of that page to show a title card. The page's server sees the phone's IP address. Nothing is sent through the relay and addresses on private networks are refused. Turn it off in Settings.</li>
+<li><strong>Your browser</strong>: links you tap open in your browser or the app that handles them; TidyBot sends nothing itself.</li>
+</ul>
+<p>The app has a built-in demo mode with sample chats that works without any server and sends nothing.</p>
+<p><strong>Stored on your device only</strong>: chats, contacts, moments, drafts, and downloaded attachments (app storage and cache); your settings; the server address and port. The access token is kept in the Android Keystore / iOS Keychain. Voice messages are recorded to a temporary file in the app's cache and uploaded to your relay when you send them. A photo you choose to save goes to your gallery. Uninstalling removes the app's own storage.</p>
+<p><strong>Permissions (Android)</strong>: INTERNET (reach your relay); RECORD_AUDIO (only when you press the microphone to record a voice message; you can refuse); POST_NOTIFICATIONS (message notifications, optional); FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE (only if you switch on "Notify when the app is closed": a visible ongoing notification while one connection to your own relay is kept open to deliver notifications); WAKE_LOCK and RECEIVE_BOOT_COMPLETED (keep that connection alive and restore it after a restart, only when that option is on); VIBRATE (notifications); WRITE_EXTERNAL_STORAGE on Android 9 and older only (saving a received photo to the gallery). Photos and files are chosen with the system picker; the app cannot browse your storage. No location, contacts, camera permission, phone, SMS, or all-files access.</p>
+<p><strong>Third-party code</strong>: TidyBot has no advertising, analytics or crash-reporting SDK and sends nothing to us.</p>
+<p><strong>Sharing</strong>: we do not sell your data and do not share it for advertising. We do not have it.</p>
+<p><strong>Your choices and deletion</strong>: you hold all the data. In Settings you can switch to demo data or enter a different server (this clears the local cache), turn off link previews and notifications, delete messages (for everyone, within the relay's window) and clear the app's data in Android settings. To delete what the relay stores, delete its database and uploads folder on your computer. Because we hold no data about you, there is nothing for us to delete; write to <a href="mailto:support@moonsss.com">support@moonsss.com</a> with any question.</p>
+<p><strong>Children</strong>: TidyBot is not directed at children and is meant for people who run their own Orca bot team.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: <a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：TidyBot 是 Orca Bot 团队的聊天客户端，对应的服务端运行在<em>你自己</em>的电脑上。应用只连接你填写的中继服务器地址。我们（moonsss）不运营任何服务器，收不到你的消息、文件、语音、地址或令牌。没有我们这边的账号，没有广告、没有统计，也没有崩溃上报 SDK。</p>
+<p><strong>应用发出什么、发到哪里</strong></p>
+<ul>
+<li><strong>你的中继服务器</strong>（你填的地址、端口和令牌；默认明文 HTTP/WS，打开「使用 HTTPS」后为 HTTPS/WSS）：你写的消息、发送的附件（照片、文件、语音）、表情回应、编辑、删除、已读回执、输入状态、朋友圈点赞和评论，以及请求头里的令牌。中继是你自己安装和控制的软件，它保存的内容（那台电脑上的 SQLite 数据库和上传文件夹）由你掌握。明文 HTTP 不加密：只在可信的家庭网络或 VPN 中使用，或者给中继加上 HTTPS。</li>
+<li><strong>消息里的链接所指向的网站</strong>（可选，设置 → 链接预览，默认开启）：消息里有链接时，应用自己抓取该页面开头一小段来显示标题卡片，对方网站会看到手机的 IP 地址。内容不经过中继；私有网络地址会被拒绝。可在设置里关闭。</li>
+<li><strong>你的浏览器</strong>：你点开的链接由浏览器或对应应用打开，TidyBot 自己不发送任何内容。</li>
+</ul>
+<p>应用内置演示模式（示例聊天），不需要服务器，也不发送任何内容。</p>
+<p><strong>仅存本机</strong>：聊天、联系人、朋友圈、草稿和已下载的附件（应用存储和缓存）；设置；服务器地址和端口。访问令牌保存在 Android Keystore / iOS Keychain。语音消息先录到应用缓存的临时文件，你发送时上传到你的中继。你选择保存的照片会存入相册。卸载会删除应用自己的存储。</p>
+<p><strong>权限（Android）</strong>：INTERNET（连接你的中继）；RECORD_AUDIO（仅在你按麦克风录语音消息时使用，可拒绝）；POST_NOTIFICATIONS（消息通知，可选）；FOREGROUND_SERVICE 和 FOREGROUND_SERVICE_SPECIAL_USE（仅当你打开「应用关闭时也通知」：显示一条常驻通知，保持一条到你自己中继的连接来投递通知）；WAKE_LOCK 和 RECEIVE_BOOT_COMPLETED（仅在该选项开启时用于保持连接、重启后恢复）；VIBRATE（通知）；WRITE_EXTERNAL_STORAGE（仅 Android 9 及以下，把收到的照片存入相册）。照片和文件通过系统选择器选取，应用无法浏览你的存储。不要位置、通讯录、相机权限、电话、短信，也不要「所有文件访问」。</p>
+<p><strong>第三方代码</strong>：TidyBot 没有广告、统计或崩溃上报 SDK，不向我们发送任何内容。</p>
+<p><strong>共享</strong>：我们不出售数据，也不为广告共享数据——我们根本没有这些数据。</p>
+<p><strong>你的选择与删除</strong>：全部数据都在你手里。在设置里可以切换到演示数据或换一台服务器（会清空本机缓存）、关闭链接预览和通知、删除消息（在中继允许的时间内可对所有人删除），也可以在系统设置里清除应用数据。要删除中继保存的内容，请删除那台电脑上的数据库和上传文件夹。由于我们不持有你的任何数据，没有需要我们删除的内容；有疑问请写信到 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+<p><strong>儿童</strong>：TidyBot 不面向儿童，面向自己运行 Orca Bot 团队的用户。</p>
+<p><strong>变更</strong>：在此页更新并改生效日期。</p>
+<p><strong>联系</strong>：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+</section>
+</body>
+</html>
