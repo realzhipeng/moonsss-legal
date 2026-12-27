@@ -48,8 +48,9 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>Internet</strong> (<code>INTERNET</code>) — to reach your PhotoPrism server.</li>
 <li><strong>Photos and videos</strong> (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>; <code>READ_EXTERNAL_STORAGE</code> on Android 12 and older) — to show your device photos next to your server photos and to upload the folders you chose. Without it, the app shows only server photos.</li>
 <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>) — to show backup progress and failures.</li>
+<li><strong>Photo location metadata</strong> (<code>ACCESS_MEDIA_LOCATION</code>) — Android otherwise strips the location recorded inside a photo when the app reads it. The app only reads this metadata so the copy backed up to <em>your own</em> server keeps it; it is not collected separately and is never sent to us.</li>
 </ul>
-<p>The app does not request camera, microphone, location, contacts or account permissions.</p>
+<p>The app does not request camera, microphone, device location, contacts or account permissions.</p>
 <h3>Your choices, retention and deletion</h3>
 <ul>
 <li>Sign out in Settings to end the session and remove the tokens. Turn off backup or remove folders to stop uploading. Uninstalling the app deletes all local data.</li>
@@ -84,8 +85,9 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>网络</strong>（<code>INTERNET</code>）—— 连接你的 PhotoPrism 服务器。</li>
 <li><strong>照片和视频</strong>（<code>READ_MEDIA_IMAGES</code>、<code>READ_MEDIA_VIDEO</code>；Android 12 及以下为 <code>READ_EXTERNAL_STORAGE</code>）—— 把设备上的照片与服务器照片合并显示，并上传你选择的文件夹。不授权时应用只显示服务器照片。</li>
 <li><strong>通知</strong>（<code>POST_NOTIFICATIONS</code>）—— 显示备份进度和失败。</li>
+<li><strong>照片位置元数据</strong>（<code>ACCESS_MEDIA_LOCATION</code>）—— 否则 Android 会在应用读取照片时去掉照片内记录的拍摄位置。应用仅读取这项元数据，使备份到<em>你自己的</em>服务器上的副本保留拍摄位置；不会另行收集，也不会上传到我们的服务器。</li>
 </ul>
-<p>应用不申请相机、麦克风、位置、通讯录或账号权限。</p>
+<p>应用不申请相机、麦克风、设备定位、通讯录或账号权限。</p>
 <h3>你的选择、数据保留与删除</h3>
 <ul>
 <li>在设置里退出登录即结束会话并删除令牌。关闭备份或移除文件夹即停止上传。卸载应用会删除全部本地数据。</li>
