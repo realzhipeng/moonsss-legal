@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anylingo Privacy Policy / 隐私政策</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem;color:#1b1b1f;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e4e2e6;background:#121316}a{color:#9ecaff}}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:1px solid #8884;padding-bottom:.3rem}
+li{margin:.3rem 0} .meta{color:#777}
+</style>
+</head>
+<body>
+<h1>anylingo · Privacy Policy / 隐私政策</h1>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-27 · Applies to anylingo 1.1.1 and later / 适用版本：1.1.1 起 · App id: app.moonsss.anylingo · <a href="https://realzhipeng.github.io/moonsss-legal/anylingo/privacy/">https://realzhipeng.github.io/moonsss-legal/anylingo/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p><a href="#zh">中文</a> · <a href="#en">English</a></p>
+<section id="en" lang="en">
+<h2>English</h2>
+<p><strong>Summary.</strong> anylingo is a language-learning app with no account, no ads and no analytics. Your courses, progress and settings stay on your device. The AI functions run on <em>your own</em> OpenRouter account (you enter your own key) and, for some functions, on an AI server whose address <em>you</em> enter. We run no server for you and receive none of your learning data. The only thing that can reach us is an optional crash report, which is off unless you turn it on.</p>
+<p><strong>Stored on your device only</strong>: courses, translations, pictures and recordings in your course folder; progress, study time, daily goal, word book, review schedule, conversation memory, chat history, settings, the spending ledger; your OpenRouter key, the AI-server address and token, and your WebDAV password. Android backup is off. Uninstalling deletes the app's own storage; a course folder you chose yourself stays where it is.</p>
+<p><strong>Requests the app makes, only when you use the function</strong></p>
+<ul>
+<li><strong>OpenRouter</strong> (openrouter.ai, HTTPS), with your key in the request header. Voice input and read-along scoring: the recording (in memory only, never written to a file; at most 120 s, read-along at most 30 s) and the language code, for transcription by Microsoft MAI-Transcribe or ElevenLabs Scribe; the read-along comparison happens on the device and the sentence itself is not sent. Polishing voice input: the transcribed text. Pronunciation (read aloud): the sentence and the voice, for an ElevenLabs model. Editing a chapter with AI: that chapter's text and your request. Pictures: the lesson text the picture is about, to write a picture description, and the finished picture, to check that it fits. Spending, key and model checks: only the key (and a very short test request). The model list is fetched without a key. OpenRouter passes the request to the model provider you picked (for example Anthropic, OpenAI, Google, Microsoft, ElevenLabs); their own privacy policies apply.</li>
+<li><strong>Your AI server</strong> (the address you enter in Settings → AI service; https, or http only for a home-network or Tailscale address): translation, conversation, role-play scenes, podcasts, short texts, explanations, the correction report, placement-test questions, reading-mode word meanings (only the unknown words, not the whole text) and picture generation. It receives the course title and some of its words and sentences, what you write or say, your learning and explanation languages, your level (A1–C2) if set, a summary of at most about 700 characters of your conversation memory (frequent mistakes and chosen topics), and your OpenRouter key in a header, which the server uses to call OpenRouter. If you do not enter an address these functions are off. Pronunciation without an OpenRouter key goes to this server (Microsoft voices) or, with no server either, to your phone's own text-to-speech.</li>
+<li><strong>Your WebDAV server</strong> (optional sync, the address you enter): courses, progress, study records, course order, word book, conversation memory and recordings, with Basic login. There are no backups: what sync overwrites or deletes cannot be restored.</li>
+<li><strong>Sentry</strong> (de.sentry.io, EU; optional, off by default; Settings → Diagnostics → "Send crash reports"): the error type and stack trace, the first line of the error message (web query strings and anything that looks like a token removed, at most 200 characters), app version and build, operating system and version, device model, brand, CPU architecture and memory state, and the categories and times of a few events before the crash. Not sent: your learning content, texts, conversations, voice, keys, tokens, passwords, user ID, e-mail or IP address (the app does not send it, but Sentry may infer a rough location from the connection). Reports are deleted after the project's retention period (90 days by default).</li>
+<li><strong>Your browser</strong>: the app can open openrouter.ai's key page; it sends nothing itself.</li>
+</ul>
+<p>Every web request exposes your IP address to the receiving service. We send no name, e-mail, device ID, advertising ID, location or contacts.</p>
+<p><strong>Reminders</strong>: daily-goal reminders are local notifications scheduled on the device; no push service, nothing is sent.</p>
+<p><strong>Permissions</strong>: INTERNET; RECORD_AUDIO (voice input and read-along only, when you press the microphone); MANAGE_EXTERNAL_STORAGE ("All files access", only if you choose a course folder yourself; on Android 12 and older READ/WRITE_EXTERNAL_STORAGE); POST_NOTIFICATIONS (daily-goal reminder, optional); RECEIVE_BOOT_COMPLETED (re-schedule reminders after a restart). No location, contacts, camera, photos, phone or accounts.</p>
+<p><strong>Children</strong>: anylingo is not directed at children under 13.</p>
+<p><strong>Your choices</strong>: do not use a function and its data is not sent; turn crash reports off; clear conversation memory, the word book or the recording cache in the app; delete keys by uninstalling; ask us at support@moonsss.com to delete crash reports. We hold no other data about you.</p>
+<p><strong>Changes</strong>: posted here with a new date.</p>
+<p><strong>Contact</strong>: support@moonsss.com</p>
+</section>
+<section id="zh" lang="zh-Hans">
+<h2>中文</h2>
+<p><strong>概要</strong>：anylingo 是一个外语学习应用，没有账号、没有广告、没有统计。课程、进度和设置都只在你的设备上。AI 功能用<em>你自己的</em> OpenRouter 账号（你自己填 key），部分功能还要经过<em>你自己</em>填地址的 AI 服务器。我们不为你运营服务器，也收不到你的学习数据。唯一可能到我们这里的是可选的崩溃报告，默认关闭。</p>
+<p><strong>仅存本机</strong>：课程文件夹里的课程、翻译、插图和录音；进度、学习时长、每日目标、生词本、复习计划、对话记忆、对话记录、设置、花费账本；你的 OpenRouter key、AI 服务器地址和令牌、WebDAV 密码。Android 备份已关闭。卸载会删除应用自己的存储；你自己选的课程文件夹留在原处。</p>
+<p><strong>只在你使用对应功能时发出的请求</strong></p>
+<ul>
+<li><strong>OpenRouter</strong>（openrouter.ai，HTTPS），key 放在请求头。语音输入和跟读评分：录音（只在内存里，不写文件；最长 120 秒，跟读最长 30 秒）和语言代码，交给 Microsoft MAI-Transcribe 或 ElevenLabs Scribe 转写；跟读的比对在设备上做，原句不发送。语音输入润色：转写出的文字。发音（朗读）：那一句文字和发音人，交给 ElevenLabs 模型。AI 修改本章：那一章的文字和你的要求。插图：图片对应的课文（用来写画面描述）和画好的图（用来检查是否相符）。花费、key 和模型检测：只有 key（和一个很短的测试请求）。模型列表不带 key。OpenRouter 再把请求交给你选的模型提供方（如 Anthropic、OpenAI、Google、Microsoft、ElevenLabs），按它们各自的隐私政策处理。</li>
+<li><strong>你的 AI 服务器</strong>（你在 设置 → AI 服务 填的地址；https，或仅限家庭局域网 / Tailscale 地址的 http）：翻译、对话、情景、播客、短文、讲解、纠错报告、摸底测试出题、阅读模式查词（只发不认识的词，不发整篇文章）和插图生成。它收到：课程标题和部分词句、你写的或说的话、学习语言和解释语言、你设的水平（A1–C2，如有）、最多约 700 字符的对话记忆摘要（常犯的错和你选的话题），以及请求头里的 OpenRouter key（服务器用它调用 OpenRouter）。不填地址，这些功能就不可用。没有 OpenRouter key 时的朗读发给这台服务器（微软语音），连服务器也没有就用手机自带的语音。</li>
+<li><strong>你的 WebDAV 服务器</strong>（可选同步，你填的地址）：课程、进度、学习记录、课程顺序、生词本、对话记忆和录音，Basic 登录。没有备份：同步覆盖或删除的内容无法恢复。</li>
+<li><strong>Sentry</strong>（de.sentry.io，欧盟；可选，默认关闭；设置 → 诊断 →「发送崩溃报告」）：错误类型和堆栈、错误信息第一行（去掉网址查询串和疑似令牌，最长 200 字符）、应用版本和构建号、系统和版本、机型、品牌、CPU 架构和内存状态、崩溃前少量事件的类别和时间。不发送：学习内容、文字、对话、语音、key、令牌、密码、用户 ID、邮箱或 IP 地址（应用不发，但 Sentry 可能按连接推断大致位置）。报告按项目保留期（默认 90 天）删除。</li>
+<li><strong>你的浏览器</strong>：应用可以打开 openrouter.ai 的 key 页面，自己不发送任何内容。</li>
+</ul>
+<p>每个网络请求都会向接收方暴露你的 IP 地址。我们不发送姓名、邮箱、设备 ID、广告 ID、位置或通讯录。</p>
+<p><strong>提醒</strong>：每日目标提醒是设备上排好的本地通知，没有推送服务，不发送任何内容。</p>
+<p><strong>权限</strong>：INTERNET；RECORD_AUDIO（仅在你按麦克风时用于语音输入和跟读）；MANAGE_EXTERNAL_STORAGE（「所有文件访问」，仅当你自己选课程文件夹时；Android 12 及以下为 READ/WRITE_EXTERNAL_STORAGE）；POST_NOTIFICATIONS（每日目标提醒，可选）；RECEIVE_BOOT_COMPLETED（重启后重新排提醒）。不要位置、通讯录、相机、相册、电话和账号。</p>
+<p><strong>儿童</strong>：anylingo 不面向 13 岁以下儿童。</p>
+<p><strong>你的选择</strong>：不用某个功能，它的数据就不发送；关掉崩溃报告；在应用里清除对话记忆、生词本或录音缓存；卸载即删除 key；崩溃报告可写信到 support@moonsss.com 要求删除。除此之外我们不持有你的任何数据。</p>
+<p><strong>变更</strong>：在此页更新并改生效日期。</p>
+<p><strong>联系</strong>：support@moonsss.com</p>
+</section>
+</body>
+</html>
