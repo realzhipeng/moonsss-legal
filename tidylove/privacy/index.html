@@ -42,240 +42,248 @@ footer{margin-top:48px;color:var(--muted);font-size:.88em}
 <h2>简体中文</h2>
 
 <h3>1. 我们是谁</h3>
-<p>tidylove 是只供两个人（一对伴侣）使用的私密应用。本应用由 moonsss 运营。关于本政策或你的数据的任何问题，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+<p>tidylove 是只供两个人（一对伴侣）使用的私密应用，由 moonsss 运营（GDPR 意义上的控制者；中国《个人信息保护法》意义上的个人信息处理者）。关于本政策或你的数据的任何问题，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
 
 <h3>2. 我们处理哪些数据</h3>
 <ul>
-<li><b>设备密钥与设备标识的哈希。</b>你的手机在本机生成一把密钥，服务器只保存它的公钥，用于识别你的设备。在启用设备绑定时，我们还保存设备标识（Android 为系统提供的设备标识，iOS 为本应用在钥匙串中生成、只属于这台设备的随机编号）的<b>单向哈希</b>（用服务器密钥计算的 HMAC），用于保证同一台设备只能绑定一次。Android 上，为防止批量注册，App 可能向服务器提交系统出具的设备完整性证明。</li>
-<li><b>手机号（启用手机号绑定时）。</b>你的手机号会通过短信验证码验证。我们保存两份：一份是用服务器密钥计算的<b>单向哈希（HMAC）</b>，用于保证同一个号码只能绑定一次；另一份是<b>加密保存的号码</b>，只用于显示给你的伴侣（对方可以看到你的手机号），以便你们互相核对身份。绑定后不能解绑，也不能更换号码或设备；同一台手机重装 App 后，可以用绑定时的手机号经短信验证找回账号。短信发送只按日、周、月和国家区号计数，用于控制费用和防滥用，不记录号码和 IP。</li>
-<li><b>资料与配对。</b>昵称、头像、生日、配对关系，以及你的设备型号等设备信息（会显示给你的伴侣，用于设备与安全提醒）。你给对方起的备注名只存在你自己的手机上。</li>
-<li><b>你们之间的内容。</b>聊天文字、你主动发送的照片和视频、瞬间及其评论和点赞、“想你”的次数和时间、纪念日与重要日子。这些内容只在你和你的伴侣之间共享。</li>
+<li><b>账号。</b>一个随机账号 ID（与你的任何信息无关）、账号的活跃天数和最近一次活跃的日期。你不需要设用户名和密码：<b>没有密码、没有恢复码、没有设备绑定</b>。</li>
+<li><b>手机号（每人最多 3 个，每个都经短信验证）。</b>服务器对每个已验证的号码只保存<b>单向哈希（用服务器密钥计算的 HMAC）</b>、国家区号和验证时间。<b>服务器不保存可读的号码</b>：你们能看到对方的号码，是因为两部手机各自保存一份用“账号密钥”加密封存的号码清单，密钥只在你们的手机上（服务器只存这份加密清单，无法读取）。号码只会以明文发给短信服务商，用于发送那一条短信（见第 5 节）。号码只能添加：永远不能更换、取消或转移给别人。</li>
+<li><b>登录会话。</b>每部已登录的手机一个随机令牌，服务器只保存它的哈希。</li>
+<li><b>资料。</b>昵称、头像、地区、时区、手机型号和 App 版本等设备信息（会显示给你的伴侣，用于设备与安全提示），以及你同意的版本和时间。你给伴侣起的备注只保存在你自己的手机上。</li>
+<li><b>你们分享的内容。</b>聊天文字、你选择发送的照片和视频、瞬间及其评论和点赞、“想你”的次数和时间、每日一问的回答、纪念日和其他日期。这些内容<b>只保存在你们两部手机上</b>，不保存在服务器上。</li>
 <li><b>崩溃诊断（可选，默认关闭）。</b>见第 5 节。</li>
-<li><b>IP 地址。</b>只在服务器内存中短暂用于限流和防暴力尝试，<b>不写入日志、不存入数据库</b>。</li>
+<li><b>IP 地址。</b>只在服务器内存中短暂用于限速和防滥用，不写入日志，也不存入数据库。</li>
 </ul>
-<p><b>我们不收集：</b>位置、通讯录、日历、健康、支付信息、广告标识；不扫描你的相册（只读取你主动选择或拍摄的照片和视频）。我们不投放广告、不出售数据、不做跨应用跟踪，也不接入广告或统计 SDK。</p>
+<p><b>我们不收集</b>位置、通讯录、日历、健康和支付数据或广告标识，也从不扫描你的相册。我们不投放广告、不出售数据、不做跨应用跟踪，也不使用广告或统计 SDK。</p>
 
-<h3>3. 数据如何保护</h3>
-<p>传输全程使用 HTTPS（TLS）加密。服务器数据库静态加密（SQLCipher），照片和视频文件也单独加密存储。<b>请注意：目前你们的内容不是端到端加密的</b>，服务器的管理员在技术上能够解密服务器上的数据；我们不会在没有正当理由（例如法律要求或处理你的请求）的情况下查看你的内容。</p>
+<h3>3. 数据如何受到保护</h3>
+<p>所有通信使用 HTTPS（TLS）。你们的内容在离开手机之前，就用只有你们两部手机持有的账号密钥加密封存（AES-256-GCM，<b>端到端加密</b>）。服务器只是一个“邮箱”：它收下封存的信封，等对方的手机取走并确认，然后立即删除；没有被取走的最多保留 30 天后删除。服务器管理员既不能读取信封里的内容，也没有任何内容的明文副本；他能看到的只有“有一个信封、什么时候、来自哪个成员、大致种类（聊天/瞬间/其他/想你）”，以及照片文件的随机编号和大小。<b>请注意：</b>端到端加密不提供“前向保密”——谁拿到账号密钥（比如没锁屏的手机、泄露的备份文件），就能读懂用它封存的全部内容。你在 App 里可以导出备份（zip）：它没有加密，并且包含账号密钥，请妥善保管。你们的内容只存在你们两部手机上（和你们的备份里）：两部手机都丢了又没有备份，记录就永远没有了。</p>
 
-<h3>4. 用途</h3>
+<h3>4. 我们为什么使用（法律依据）</h3>
 <ul>
-<li>提供应用功能：配对、传递消息和内容、通知、在两台手机之间同步。</li>
-<li>账号安全与防欺诈：识别你的设备，保证一个号码、一台设备只能绑定一次，防止冒用和批量注册。</li>
-<li>在你开启后，诊断和修复崩溃。</li>
+<li>提供你要求的应用功能：登录、两个人一个账号、传递消息和内容、通知、同步你们两部手机（GDPR 第 6(1)(b) 条；个保法第 13 条第 1 款第 2 项）。</li>
+<li>保障账号安全、防止滥用和批量注册、控制短信费用：限速、号码哈希以及第 6 节所述的永久封存（GDPR 第 6(1)(f) 条，我们的正当利益；个保法第 13 条第 1 款第 1、6 项）。</li>
+<li>你的同意：注册时勾选（年满 16 周岁、同意隐私政策；会保存同意的版本和时间）以及可选的崩溃诊断（GDPR 第 6(1)(a) 条；个保法第 13 条第 1 款第 1 项）。你可以随时撤回；撤回注册时的同意即意味着删除账号。</li>
+<li>履行法定义务，以及主张、行使或抗辩法律请求（GDPR 第 6(1)(c)、(f) 条）。</li>
 </ul>
-<p>法律依据（适用时）：为履行与你的合同（提供服务）；防欺诈与账号安全的正当利益；崩溃诊断基于你的同意；以及履行法律义务。</p>
 
-<h3>5. 第三方与服务提供方</h3>
+<h3>5. 接收方与服务商</h3>
 <ul>
-<li><b>短信验证服务商：</b>启用手机号验证时，我们将通过选用的短信验证服务商向你的号码发送验证码。服务商只为投递短信和完成验证而处理你的手机号。</li>
-<li><b>Sentry（崩溃诊断，欧盟区，数据存放于德国/欧盟）：</b>仅当你在“设置”中打开“发送崩溃报告”后才会发送，内容限于错误类型、堆栈、App 版本、系统版本、手机型号、内存与屏幕尺寸等技术信息；<b>不含</b>错误文本、聊天、照片、昵称、账号或伴侣信息、IP 地址、位置。开关默认关闭，关闭后立即停止发送。手机系统原生层的崩溃不会上报。</li>
-<li><b>系统推送服务：</b>Android 上，App 通过自己与服务器保持的连接接收提醒，不使用 Google 的推送服务。iOS 上，如果在 App 未运行时投递通知，通知会经由 Apple 推送通知服务（APNs）传递。</li>
-<li><b>网络传输：</b>服务器通过 Cloudflare 的网络对外提供访问，你的加密流量会经过 Cloudflare。</li>
+<li><b>短信验证：</b>以 +86 开头的号码通过<b>阿里云号码认证服务</b>验证（在中国大陆境内处理）；其他所有号码通过 <b>Twilio Verify</b>（Twilio Inc.，美国，及其分处理方）验证。服务商只为投递和核对验证码而收到你的号码和验证码短信。</li>
+<li><b>Sentry（崩溃诊断，欧盟区域，数据存放在德国/欧盟）：</b>仅在你打开“发送崩溃报告”之后。只含技术数据（错误类型、堆栈、App 和系统版本、手机型号、内存、屏幕尺寸），绝不含错误文本、消息、照片、昵称、账号或伴侣信息、IP 地址或位置。默认关闭。</li>
+<li><b>Apple 推送通知服务</b>（iOS）。Android 上 App 使用自己与我们服务器的连接，不使用 Google 推送服务。</li>
+<li><b>Cloudflare</b> 负责把加密的流量传到我们的服务器（网络服务商）。</li>
 </ul>
-<p>除上述服务提供方、法律要求或保护用户安全所必需的情形外，我们不会向任何人提供你的数据。</p>
+<p>除这些服务商和法律要求外，我们不会把你的数据提供给任何人，也不出售数据。</p>
 
 <h3>6. 保存期限与删除</h3>
 <ul>
-<li><b>注销：</b>在 App 内“设置 → 设备与安全 → 注销账号”。申请后有 <b>7 天冷静期</b>，期间可一键撤销；到期后，你的资料、头像、设备信息、加密保存的手机号、瞬间、评论、聊天、照片和视频会被删除，免费。你的伴侣会收到通知，之后不再看到你的手机号和设备信息，但仍可阅读和导出你们曾经共享的内容，直到对方也注销。</li>
-<li><b>注销后永久保留的哈希：</b>手机号、设备标识和账号的单向哈希会<b>出于防欺诈目的永久保留</b>，唯一用途是阻止它们被再次绑定（因此注销后，这个号码和这台手机不能再用于 tidylove）。这些哈希不与你的内容放在一起，不用于其他目的，不提供给任何人。<b>法律要求时除外</b>（例如法院或监管机构的要求，或经核实号码被冒用、被运营商回收），我们会依法处理。</li>
-<li><b>绑定记录：</b>服务器保留只追加的绑定记录（时间、内部编号、事件类型等，不含姓名和手机号），用于安全审计，不随注销删除。</li>
-<li><b>备份：</b>服务器备份最多再保留 30 天后删除。</li>
-<li><b>崩溃报告：</b>按 Sentry 项目的保留设置保存，报告中不含账号标识，无法关联到具体的人。</li>
-<li>你可以随时在 App 内导出你们的数据。</li>
+<li><b>删除账号：</b>在 App 里，设置 → 账号与安全 → 删除账号（或“我们的号码”→ 删除账号）。你们任何一人都可以操作。它会<b>立即为你们两人</b>删除账号：双方的资料、加密的号码清单、登录会话和还在邮箱里排队的加密信封都会从服务器上删除，这部手机上的聊天、照片和瞬间也会被清空；另一部手机立即被登出，并保留它自己的一份，直到对方自己清除。App 会先请你导出备份，并要求确认两次。无法撤销，也没有恢复码。</li>
+<li><b>其他服务器记录：</b>登录、换号码、注册的安全事件（带时间，账号存续期间保留）；一份只追加的绑定记录（号码哈希、账号 ID、时间，永久）；转交期间的队列元数据（哪台手机的登录会话、时间、粗略类型、附件大小，取走即删，最长 30 天）。60 天没用过的登录会话会被自动登出并删除。</li>
+<li><b>升级中的老账号：</b>旧版本创建的账号，在你们两人都把旧内容复制到手机上之前，聊天、照片、瞬间等的完整内容仍然在服务器上（加密落盘，但密钥在服务器上）。两人都复制完成后立即删除；若只有一人完成，最迟在第一个人完成 45 天后删除；没有人完成则不删除。</li>
+<li><b>删除后我们保留什么、为什么：</b><b>你们两人每一个手机号以及账号的哈希会永久保留</b>。这些哈希是用留在服务器上的密钥算出的化名值，<b>不是匿名数据</b>：持有该密钥的人可以用已知号码去比对，密钥泄露则整张表可被还原成号码。唯一用途是确保这些号码永远不能再注册或登录（防止滥用、欺诈和规避封禁，保护其他用户）。它们与任何内容分开存放，不用于其他目的，除法律要求外不提供给任何人。依据是我们的正当利益以及主张和抗辩法律请求（GDPR 第 17(3)(e) 条；个保法第 47 条及第 19 条关于确有必要的保存）。短信计数（按日、周、月和国家区号）不含号码，也不指向任何人。</li>
+<li><b>备份：</b>日常服务器备份最多再保留 30 天后删除；一份只追加的注册记录文件（号码哈希、账号 ID、时间）与“永久保留”的哈希同样永久保存。为迁移旧账号而做的升级前整库备份（含旧账号的全部明文内容）会在旧内容清除后 30 天内销毁。<b>崩溃报告</b>遵循 Sentry 项目的保留设置，不带账号标识。</li>
+<li><b>使用中的账号：</b>账号存在期间数据保留。你可以随时在 App 中导出你的数据（含聊天、瞬间、照片、日期的 zip）。</li>
 </ul>
 
 <h3>7. 你的权利</h3>
-<p>依据你所在地的法律（如中国《个人信息保护法》、欧盟 GDPR、美国加州 CCPA 等），你可以要求访问、更正、删除你的个人信息，导出数据，撤回同意（例如关闭崩溃报告），以及向所在地的监管机构投诉。如果无法进入 App，请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>，我们会在 30 天内答复。为保护账号安全，我们可能需要先核实你的身份。上文第 6 节所述防欺诈哈希的保留可能限制删除请求的范围。</p>
+<p>根据你所在地区（例如欧盟 GDPR、中国个保法、美国加州 CCPA），你有权要求查阅、更正、删除你的个人信息，获得数据副本（App 内的导出），限制或反对处理，撤回同意，并向你所在地的数据保护监管机构投诉（德国为所在联邦州的数据保护监管机构；中国为网信和公安部门）。其中大部分你可以直接在 App 里完成；否则请写信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>，我们会在 30 天内答复（GDPR：一个月）。我们可能需要先核实你的身份。第 6 节所述的永久号码哈希可能限制删除请求的范围。</p>
 
-<h3>8. 儿童</h3>
-<p>本应用不面向儿童。你必须年满 16 周岁，或达到你所在地法律要求的更高年龄，才能使用本应用。我们不会有意收集儿童的个人信息；如发现误收集，请联系我们，我们会删除。</p>
+<h3>8. 未成年人</h3>
+<p>本应用不面向儿童。你必须年满 16 周岁（在中国同样要求年满 16 周岁，这样无需监护人同意），或达到你所在国家法律要求的更高年龄。我们不会明知地收集儿童的个人信息；如果你认为我们收集了，请联系我们，我们会删除。</p>
 
 <h3>9. 跨境处理</h3>
-<p>你的数据可能在你所在国家或地区以外的地方存储和处理，包括我们的服务器所在地、Cloudflare 的网络、（启用手机号验证时）短信验证服务商处理号码的地点，以及（仅在你开启崩溃报告时）位于欧盟的 Sentry。</p>
+<p>你的数据可能在你所在国家或地区之外存储和处理：我们的服务器（所在地见下）、Cloudflare 网络、短信服务商（+86 号码由中国的阿里云处理；其他号码由美国的 Twilio 处理，依据欧盟标准合同条款），以及仅在你打开崩溃报告时的欧盟 Sentry。从中国大陆向境外的传输只涉及非中国号码的短信服务商，并以你在注册时给出的同意为依据。<i>服务器所在地：运营者在上线前填写。</i></p>
 
 <h3>10. 变更</h3>
-<p>本政策更新时，我们会在本页发布新版本并更新生效日期；重大变更会同时在 App 内通知你。</p>
+<p>本政策变更时，我们会在此页发布新版本并更新日期；重大变更还会在 App 里再次征求你的同意（会保存同意的版本）。</p>
+
 </section>
 
 <section id="zh-Hant" lang="zh-Hant">
 <h2>繁體中文</h2>
 
 <h3>1. 我們是誰</h3>
-<p>tidylove 是只供兩個人（一對伴侶）使用的私密 App。本 App 由 moonsss 營運。關於本政策或你的資料的任何問題，請寫信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+<p>tidylove 是只供兩個人（一對伴侶）使用的私密應用程式，由 moonsss 營運（GDPR 意義上的控制者；中國《個人資訊保護法》意義上的個人資訊處理者）。關於本政策或你的資料的任何問題，請來信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
 
 <h3>2. 我們處理哪些資料</h3>
 <ul>
-<li><b>裝置金鑰與裝置識別碼的雜湊。</b>你的手機在本機產生一把金鑰，伺服器只保存它的公鑰，用於識別你的裝置。在啟用裝置綁定時，我們還保存裝置識別碼（Android 為系統提供的裝置識別碼，iOS 為本 App 在鑰匙圈中產生、只屬於這台裝置的隨機編號）的<b>單向雜湊</b>（用伺服器金鑰計算的 HMAC），用於確保同一台裝置只能綁定一次。Android 上，為防止大量註冊，App 可能向伺服器提交系統出具的裝置完整性證明。</li>
-<li><b>手機號碼（啟用手機號碼綁定時）。</b>你的手機號碼會透過簡訊驗證碼驗證。我們保存兩份：一份是用伺服器金鑰計算的<b>單向雜湊（HMAC）</b>，用於確保同一個號碼只能綁定一次；另一份是<b>加密保存的號碼</b>，只用於顯示給你的伴侶（對方可以看到你的手機號碼），以便你們互相核對身分。綁定後不能解除綁定，也不能更換號碼或裝置；同一台手機重新安裝 App 後，可以用綁定時的手機號碼經簡訊驗證找回帳號。簡訊發送只按日、週、月和國碼計數，用於控制費用和防止濫用，不記錄號碼和 IP。</li>
-<li><b>個人資料與配對。</b>暱稱、頭像、生日、配對關係，以及你的裝置型號等裝置資訊（會顯示給你的伴侶，用於裝置與安全提醒）。你給對方取的備註名稱只存在你自己的手機上。</li>
-<li><b>你們之間的內容。</b>聊天文字、你主動傳送的照片和影片、瞬間及其留言和按讚、「想你」的次數和時間、紀念日與重要日子。這些內容只在你和你的伴侶之間分享。</li>
+<li><b>帳號。</b>一個隨機帳號 ID（與你的任何資訊無關）、帳號的活躍天數和最近一次活躍的日期。你不需要設使用者名稱和密碼：<b>沒有密碼、沒有復原碼、沒有裝置綁定</b>。</li>
+<li><b>手機號（每人最多 3 個，每個都經簡訊驗證）。</b>伺服器對每個已驗證的號碼只保存<b>單向雜湊（用伺服器金鑰計算的 HMAC）</b>、國碼和驗證時間。<b>伺服器不保存可讀的號碼</b>：你們能看到對方的號碼，是因為兩部手機各自保存一份用「帳號金鑰」加密封存的號碼清單，金鑰只在你們的手機上（伺服器只存這份加密清單，無法讀取）。號碼只會以明文傳給簡訊服務商，用於發送那一則簡訊（見第 5 節）。號碼只能新增：永遠不能更換、取消或轉移給別人。</li>
+<li><b>登入工作階段。</b>每部已登入的手機一個隨機權杖，伺服器只保存它的雜湊。</li>
+<li><b>資料。</b>暱稱、頭像、地區、時區、手機型號和 App 版本等裝置資訊（會顯示給你的伴侶，用於裝置與安全提示），以及你同意的版本和時間。你給伴侶取的備註只保存在你自己的手機上。</li>
+<li><b>你們分享的內容。</b>聊天文字、你選擇傳送的照片和影片、瞬間及其留言和按讚、「想你」的次數和時間、每日一問的回答、紀念日和其他日期。這些內容<b>只保存在你們兩部手機上</b>，不保存在伺服器上。</li>
 <li><b>當機診斷（選用，預設關閉）。</b>見第 5 節。</li>
-<li><b>IP 位址。</b>只在伺服器記憶體中短暫用於限流和防止暴力嘗試，<b>不寫入日誌、不存入資料庫</b>。</li>
+<li><b>IP 位址。</b>只在伺服器記憶體中短暫用於限速和防濫用，不寫入日誌，也不存入資料庫。</li>
 </ul>
-<p><b>我們不收集：</b>位置、通訊錄、行事曆、健康、付款資訊、廣告識別碼；不掃描你的相簿（只讀取你主動選擇或拍攝的照片和影片）。我們不投放廣告、不出售資料、不做跨 App 追蹤，也不接入廣告或統計 SDK。</p>
+<p><b>我們不蒐集</b>位置、通訊錄、行事曆、健康和付款資料或廣告識別碼，也從不掃描你的相簿。我們不投放廣告、不出售資料、不做跨應用追蹤，也不使用廣告或統計 SDK。</p>
 
-<h3>3. 資料如何保護</h3>
-<p>傳輸全程使用 HTTPS（TLS）加密。伺服器資料庫靜態加密（SQLCipher），照片和影片檔案也單獨加密儲存。<b>請注意：目前你們的內容不是端對端加密的</b>，伺服器的管理員在技術上能夠解密伺服器上的資料；我們不會在沒有正當理由（例如法律要求或處理你的請求）的情況下查看你的內容。</p>
+<h3>3. 資料如何受到保護</h3>
+<p>所有通訊使用 HTTPS（TLS）。你們的內容在離開手機之前，就用只有你們兩部手機持有的帳號金鑰加密封存（AES-256-GCM，<b>端對端加密</b>）。伺服器只是一個「信箱」：它收下封存的信封，等對方的手機取走並確認，然後立即刪除；沒有被取走的最多保留 30 天後刪除。伺服器管理員既不能讀取信封裡的內容，也沒有任何內容的明文副本；他能看到的只有「有一個信封、什麼時候、來自哪個成員、大致種類（聊天/瞬間/其他/想你）」，以及照片檔案的隨機編號和大小。<b>請注意：</b>端對端加密不提供「前向保密」——誰拿到帳號金鑰（例如沒鎖螢幕的手機、外洩的備份檔），就能讀懂用它封存的全部內容。你在 App 裡可以匯出備份（zip）：它沒有加密，並且包含帳號金鑰，請妥善保管。你們的內容只存在你們兩部手機上（和你們的備份裡）：兩部手機都丟了又沒有備份，紀錄就永遠沒有了。</p>
 
-<h3>4. 用途</h3>
+<h3>4. 我們為什麼使用（法律依據）</h3>
 <ul>
-<li>提供 App 功能：配對、傳遞訊息和內容、通知、在兩支手機之間同步。</li>
-<li>帳號安全與防詐騙：識別你的裝置，確保一個號碼、一台裝置只能綁定一次，防止冒用和大量註冊。</li>
-<li>在你開啟後，診斷和修復當機。</li>
+<li>提供你要求的應用功能：登入、兩個人一個帳號、傳遞訊息和內容、通知、同步你們兩部手機（GDPR 第 6(1)(b) 條；個資法第 13 條第 1 款第 2 項）。</li>
+<li>保障帳號安全、防止濫用和大量註冊、控制簡訊費用：限速、號碼雜湊以及第 6 節所述的永久封存（GDPR 第 6(1)(f) 條，我們的正當利益）。</li>
+<li>你的同意：註冊時勾選（年滿 16 歲、同意隱私權政策；會保存同意的版本和時間）以及選用的當機診斷（GDPR 第 6(1)(a) 條）。你可以隨時撤回；撤回註冊時的同意即意味著刪除帳號。</li>
+<li>履行法定義務，以及主張、行使或抗辯法律請求（GDPR 第 6(1)(c)、(f) 條）。</li>
 </ul>
-<p>法律依據（適用時）：為履行與你的契約（提供服務）；防詐騙與帳號安全的正當利益；當機診斷基於你的同意；以及履行法律義務。</p>
 
-<h3>5. 第三方與服務提供者</h3>
+<h3>5. 接收方與服務商</h3>
 <ul>
-<li><b>簡訊驗證服務商：</b>啟用手機號碼驗證時，我們會透過選用的簡訊驗證服務商向你的號碼傳送驗證碼。服務商只為投遞簡訊和完成驗證而處理你的手機號碼。</li>
-<li><b>Sentry（當機診斷，歐盟區，資料存放於德國／歐盟）：</b>僅當你在「設定」中開啟「傳送當機報告」後才會傳送，內容限於錯誤類型、呼叫堆疊、App 版本、系統版本、手機型號、記憶體與螢幕尺寸等技術資訊；<b>不含</b>錯誤文字、聊天、照片、暱稱、帳號或伴侶資訊、IP 位址、位置。開關預設關閉，關閉後立即停止傳送。手機系統原生層的當機不會回報。</li>
-<li><b>系統推播服務：</b>Android 上，App 透過自己與伺服器保持的連線接收提醒，不使用 Google 的推播服務。iOS 上，如果在 App 未執行時投遞通知，通知會經由 Apple 推播通知服務（APNs）傳遞。</li>
-<li><b>網路傳輸：</b>伺服器透過 Cloudflare 的網路對外提供存取，你的加密流量會經過 Cloudflare。</li>
+<li><b>簡訊驗證：</b>以 +86 開頭的號碼透過<b>阿里雲號碼認證服務</b>驗證（在中國大陸境內處理）；其他所有號碼透過 <b>Twilio Verify</b>（Twilio Inc.，美國，及其分處理方）驗證。服務商只為投遞和核對驗證碼而收到你的號碼和驗證碼簡訊。</li>
+<li><b>Sentry（當機診斷，歐盟區域，資料存放在德國/歐盟）：</b>僅在你打開「傳送當機報告」之後。只含技術資料（錯誤類型、堆疊、App 和系統版本、手機型號、記憶體、螢幕尺寸），絕不含錯誤文字、訊息、照片、暱稱、帳號或伴侶資訊、IP 位址或位置。預設關閉。</li>
+<li><b>Apple 推播通知服務</b>（iOS）。Android 上 App 使用自己與我們伺服器的連線，不使用 Google 推播服務。</li>
+<li><b>Cloudflare</b> 負責把加密的流量傳到我們的伺服器（網路服務商）。</li>
 </ul>
-<p>除上述服務提供者、法律要求或保護使用者安全所必需的情形外，我們不會向任何人提供你的資料。</p>
+<p>除這些服務商和法律要求外，我們不會把你的資料提供給任何人，也不出售資料。</p>
 
 <h3>6. 保存期限與刪除</h3>
 <ul>
-<li><b>註銷：</b>在 App 內「設定 → 裝置與安全 → 註銷帳號」。申請後有 <b>7 天冷靜期</b>，期間可一鍵撤銷；到期後，你的個人資料、頭像、裝置資訊、加密保存的手機號碼、瞬間、留言、聊天、照片和影片會被刪除，免費。你的伴侶會收到通知，之後不再看到你的手機號碼和裝置資訊，但仍可閱讀和匯出你們曾經分享的內容，直到對方也註銷。</li>
-<li><b>註銷後永久保留的雜湊：</b>手機號碼、裝置識別碼和帳號的單向雜湊會<b>出於防詐騙目的永久保留</b>，唯一用途是阻止它們被再次綁定（因此註銷後，這個號碼和這支手機不能再用於 tidylove）。這些雜湊不與你的內容放在一起，不用於其他目的，不提供給任何人。<b>法律要求時除外</b>（例如法院或主管機關的要求，或經核實號碼被冒用、被電信業者回收），我們會依法處理。</li>
-<li><b>綁定記錄：</b>伺服器保留只能追加的綁定記錄（時間、內部編號、事件類型等，不含姓名和手機號碼），用於安全稽核，不隨註銷刪除。</li>
-<li><b>備份：</b>伺服器備份最多再保留 30 天後刪除。</li>
-<li><b>當機報告：</b>按 Sentry 專案的保留設定保存，報告中不含帳號識別碼，無法關聯到具體的人。</li>
-<li>你可以隨時在 App 內匯出你們的資料。</li>
+<li><b>刪除帳號：</b>在 App 裡，設定 → 帳號與安全 → 刪除帳號（或「我們的號碼」→ 刪除帳號）。你們任何一人都可以操作。它會<b>立即為你們兩人</b>刪除帳號：雙方的資料、加密的號碼清單、登入工作階段和還在信箱裡排隊的加密信封都會從伺服器上刪除，這部手機上的聊天、照片和瞬間也會被清空；另一部手機立即被登出，並保留它自己的一份，直到對方自己清除。App 會先請你匯出備份，並要求確認兩次。無法撤銷，也沒有復原碼。</li>
+<li><b>其他伺服器紀錄：</b>登入、換號碼、註冊的安全事件（帶時間，帳號存續期間保留）；一份只追加的綁定紀錄（號碼雜湊、帳號 ID、時間，永久）；轉交期間的佇列中繼資料（哪台手機的登入工作階段、時間、粗略類型、附件大小，取走即刪，最長 30 天）。60 天沒用過的登入工作階段會被自動登出並刪除。</li>
+<li><b>升級中的舊帳號：</b>舊版本建立的帳號，在你們兩人都把舊內容複製到手機上之前，聊天、照片、瞬間等的完整內容仍然在伺服器上（加密落盤，但金鑰在伺服器上）。兩人都複製完成後立即刪除；若只有一人完成，最遲在第一個人完成 45 天後刪除；沒有人完成則不刪除。</li>
+<li><b>刪除後我們保留什麼、為什麼：</b><b>你們兩人每一個手機號以及帳號的雜湊會永久保留</b>。這些雜湊是用留在伺服器上的金鑰算出的化名值，<b>不是匿名資料</b>：持有該金鑰的人可以用已知號碼去比對，金鑰外洩則整張表可被還原成號碼。唯一用途是確保這些號碼永遠不能再註冊或登入（防止濫用、詐欺和規避封鎖，保護其他使用者）。它們與任何內容分開存放，不用於其他目的，除法律要求外不提供給任何人。依據是我們的正當利益以及主張和抗辯法律請求（GDPR 第 17(3)(e) 條）。簡訊計數（按日、週、月和國碼）不含號碼，也不指向任何人。</li>
+<li><b>備份：</b>日常伺服器備份最多再保留 30 天後刪除；一份只追加的註冊紀錄檔（號碼雜湊、帳號 ID、時間）與「永久保留」的雜湊同樣永久保存。為遷移舊帳號而做的升級前整庫備份（含舊帳號的全部明文內容）會在舊內容清除後 30 天內銷毀。<b>當機報告</b>遵循 Sentry 專案的保留設定，不帶帳號識別碼。</li>
+<li><b>使用中的帳號：</b>帳號存在期間資料保留。你可以隨時在 App 中匯出你的資料（含聊天、瞬間、照片、日期的 zip）。</li>
 </ul>
 
 <h3>7. 你的權利</h3>
-<p>依據你所在地的法律（如中國《個人信息保護法》、歐盟 GDPR、美國加州 CCPA 等），你可以要求查詢、更正、刪除你的個人資料，匯出資料，撤回同意（例如關閉當機報告），以及向所在地的主管機關申訴。如果無法進入 App，請寫信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>，我們會在 30 天內答覆。為保護帳號安全，我們可能需要先核實你的身分。上文第 6 節所述防詐騙雜湊的保留可能限制刪除請求的範圍。</p>
+<p>根據你所在地區（例如歐盟 GDPR、中國個資法、美國加州 CCPA），你有權要求查閱、更正、刪除你的個人資訊，取得資料副本（App 內的匯出），限制或反對處理，撤回同意，並向你所在地的資料保護主管機關申訴（德國為所在聯邦州的資料保護主管機關）。其中大部分你可以直接在 App 裡完成；否則請來信至 <a href="mailto:support@moonsss.com">support@moonsss.com</a>，我們會在 30 天內答覆（GDPR：一個月）。我們可能需要先核實你的身分。第 6 節所述的永久號碼雜湊可能限制刪除請求的範圍。</p>
 
-<h3>8. 兒童</h3>
-<p>本 App 不以兒童為對象。你必須年滿 16 歲，或達到你所在地法律要求的更高年齡，才能使用本 App。我們不會有意收集兒童的個人資料；如發現誤收集，請聯絡我們，我們會刪除。</p>
+<h3>8. 未成年人</h3>
+<p>本應用不面向兒童。你必須年滿 16 歲（在中國同樣要求年滿 16 歲，這樣無需監護人同意），或達到你所在國家法律要求的更高年齡。我們不會明知地蒐集兒童的個人資訊；如果你認為我們蒐集了，請聯絡我們，我們會刪除。</p>
 
 <h3>9. 跨境處理</h3>
-<p>你的資料可能在你所在國家或地區以外的地方儲存和處理，包括我們的伺服器所在地、Cloudflare 的網路、（啟用手機號碼驗證時）簡訊驗證服務商處理號碼的地點，以及（僅在你開啟當機報告時）位於歐盟的 Sentry。</p>
+<p>你的資料可能在你所在國家或地區之外儲存和處理：我們的伺服器（所在地見下）、Cloudflare 網路、簡訊服務商（+86 號碼由中國的阿里雲處理；其他號碼由美國的 Twilio 處理，依據歐盟標準契約條款），以及僅在你打開當機報告時的歐盟 Sentry。從中國大陸向境外的傳輸只涉及非中國號碼的簡訊服務商，並以你在註冊時給出的同意為依據。<i>伺服器所在地：營運者在上線前填寫。</i></p>
 
 <h3>10. 變更</h3>
-<p>本政策更新時，我們會在本頁發布新版本並更新生效日期；重大變更會同時在 App 內通知你。</p>
+<p>本政策變更時，我們會在此頁發布新版本並更新日期；重大變更還會在 App 裡再次徵求你的同意（會保存同意的版本）。</p>
+
 </section>
 
 <section id="en" lang="en">
 <h2>English</h2>
 
 <h3>1. Who we are</h3>
-<p>tidylove is a private app for two people (a couple). It is operated by moonsss. For any question about this policy or your data, write to <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
+<p>tidylove is a private app for two people (a couple). It is operated by moonsss (controller within the meaning of the GDPR; personal information handler within the meaning of China's PIPL). For any question about this policy or your data, write to <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
 
 <h3>2. Data we process</h3>
 <ul>
-<li><b>Device key and a hash of the device identifier.</b> Your phone creates a key on the device; the server keeps only its public key, which identifies your device. When device binding is enabled, we also keep a <b>one-way hash</b> (an HMAC computed with a server key) of a device identifier (on Android the identifier the system provides; on iOS a random id the app creates in the Keychain for this device only), so that one device can be bound only once. On Android, to stop mass sign-ups, the app may send the server an integrity attestation issued by the system.</li>
-<li><b>Phone number (when phone binding is enabled).</b> Your number is verified with an SMS code. We keep it in two forms: a <b>one-way hash (HMAC)</b> computed with a server key, so one number can be bound only once; and the <b>number in encrypted form</b>, used only to show it to your partner (your partner can see your phone number) so you can confirm each other. Once bound, it cannot be unbound and the number or device cannot be changed; after reinstalling the app on the same phone you can come back with the bound number by SMS. SMS sends are only counted per day, week, month and country calling code, to cap costs and prevent abuse; no number or IP is recorded.</li>
-<li><b>Profile and pairing.</b> Nickname, avatar, birthday, the pairing, and device information such as your phone model (shown to your partner for device and security notices). The name you give your partner stays on your own phone only.</li>
-<li><b>What you share.</b> Chat text, photos and videos you choose to send, moments with their comments and likes, “miss you” counts and times, anniversaries and other important dates. This content is shared only between you and your partner.</li>
+<li><b>Account.</b> A random account ID (not derived from anything about you), the number of days the account was active and the date of the last active day. You never choose a user name or password: <b>there is no password, no recovery code and no device binding</b>.</li>
+<li><b>Mobile numbers (up to 3 per person, each verified by a text message).</b> The server keeps a <b>one-way hash (HMAC with a server key)</b> of every verified number, the country calling code and when it was verified. The readable number is <b>not stored on the server</b>: each of you sees the other person's numbers because the two phones keep them in a list sealed with an account key that only your phones hold (the server only stores the sealed list and cannot read it). The number is sent in plain text only to the SMS provider, for the one message (see section 5). A number can only be added: it can never be changed, removed or moved to another person.</li>
+<li><b>Sign-in sessions.</b> One random token per signed-in phone; the server stores only its hash.</li>
+<li><b>Profile.</b> Nickname, avatar, region, time zone, device information such as the phone model and app version (shown to your partner for device and security notices), and the version and time of your consent. The name you give your partner stays on your own phone.</li>
+<li><b>What you share.</b> Chat text, photos and videos you choose to send, moments with their comments and likes, “miss you” counts and times, daily-question answers, anniversaries and other dates. This content is stored <b>only on your two phones</b>, not on the server.</li>
 <li><b>Crash diagnostics (optional, off by default).</b> See section 5.</li>
-<li><b>IP address.</b> Used briefly in server memory for rate limiting and abuse protection only; <b>never written to logs or stored in the database</b>.</li>
+<li><b>IP address.</b> Used briefly in server memory for rate limiting and abuse protection only; never written to logs and never stored in the database.</li>
 </ul>
-<p><b>We do not collect</b> location, contacts, calendars, health, payment data or advertising ids, and we never scan your photo library (the app reads only the photos and videos you pick or shoot). We show no ads, sell no data, do no cross-app tracking, and use no advertising or analytics SDKs.</p>
+<p><b>We do not collect</b> location, contacts, calendars, health or payment data or advertising ids, and we never scan your photo library. We show no ads, sell no data, do no cross-app tracking and use no advertising or analytics SDKs.</p>
 
 <h3>3. How data is protected</h3>
-<p>All traffic uses HTTPS (TLS). The server database is encrypted at rest (SQLCipher), and photo and video files are encrypted separately. <b>Please note: your content is currently not end-to-end encrypted.</b> The server administrator can technically decrypt data on the server; we do not look at your content without a legitimate reason (such as a legal requirement or handling your own request).</p>
+<p>All traffic uses HTTPS (TLS). Before your content leaves a phone it is sealed with an account key that only your two phones hold (AES-256-GCM, <b>end-to-end encrypted</b>). The server is only a mailbox: it takes the sealed envelope, waits until the other phone has picked it up and confirmed, and then deletes it at once; whatever is not picked up is deleted after 30 days at the latest. The server administrator can neither read what is in an envelope nor has any plain copy of any content; what the server can see is that an envelope exists, when it was sent, by which member, a coarse kind (chat / moment / other / miss-you), and the random id and size of a photo file. <b>Please note:</b> this end-to-end encryption has no forward secrecy: whoever gets the account key (an unlocked phone, a leaked backup file) can read everything sealed with it. In the app you can export a backup (zip): it is not encrypted and contains the account key, so keep it safe. Your content exists only on your two phones (and in your backups): if both phones are lost and there is no backup, the history is gone for good.</p>
 
-<h3>4. Why we use it</h3>
+<h3>4. Why we use it (legal bases)</h3>
 <ul>
-<li>To run the app: pairing, delivering messages and content, notifications, syncing between your two phones.</li>
-<li>Account security and fraud prevention: recognising your device and making sure a number or a device can be bound only once, to prevent impersonation and mass sign-ups.</li>
-<li>If you switch it on, to diagnose and fix crashes.</li>
+<li>To provide the app you asked for: sign-in, one account for two people, delivering messages and content, notifications, syncing your two phones (GDPR Art. 6(1)(b); PIPL Art. 13(1)(2)).</li>
+<li>To keep accounts safe, stop abuse and mass sign-ups and cap SMS costs: rate limits, the number hashes and the permanent block described in section 6 (GDPR Art. 6(1)(f), our legitimate interest; PIPL Art. 13(1)(1) and (6)).</li>
+<li>Your consent, which you give by ticking the box when you sign up (age 16 or older, privacy policy; the version and time are stored) and for the optional crash diagnostics (GDPR Art. 6(1)(a); PIPL Art. 13(1)(1)). You can withdraw it at any time; withdrawing the sign-up consent means deleting the account.</li>
+<li>Legal obligations and the establishment, exercise or defence of legal claims (GDPR Art. 6(1)(c), 6(1)(f)).</li>
 </ul>
-<p>Legal bases (where applicable): performance of our contract with you; our legitimate interest in fraud prevention and account security; your consent for crash diagnostics; and compliance with legal obligations.</p>
 
-<h3>5. Third parties and service providers</h3>
+<h3>5. Recipients and service providers</h3>
 <ul>
-<li><b>SMS verification provider:</b> when phone verification is enabled, we send the code through the SMS verification provider we select. The provider processes your number only to deliver the message and complete verification.</li>
-<li><b>Sentry (crash diagnostics, EU region, data stored in Germany/EU):</b> only after you switch on “Send crash reports” in Settings. Limited to technical data such as error type, stack trace, app version, OS version, phone model, memory and screen size; <b>never</b> the error text, messages, photos, nicknames, account or partner details, IP address or location. The switch is off by default and turning it off stops sending immediately. Crashes in the phone's native layer are not reported.</li>
-<li><b>Platform notification services:</b> on Android the app receives notices over its own connection to our server and does not use Google's push service. On iOS, notifications delivered while the app is not running pass through the Apple Push Notification service (APNs).</li>
-<li><b>Network:</b> our server is reached through Cloudflare's network, so your encrypted traffic passes through Cloudflare.</li>
+<li><b>SMS verification:</b> numbers beginning +86 are verified through <b>Alibaba Cloud (Aliyun) Phone Number Verification</b> (processed in mainland China); all other numbers through <b>Twilio Verify</b> (Twilio Inc., USA, and its sub-processors). The provider receives your number and the code message only to deliver and check the code.</li>
+<li><b>Sentry (crash diagnostics, EU region, stored in Germany/EU):</b> only after you switch on “Send crash reports”. Technical data only (error type, stack trace, app and OS version, phone model, memory, screen size), never error text, messages, photos, nicknames, account or partner details, IP address or location. Off by default.</li>
+<li><b>Apple Push Notification service</b> on iOS. On Android the app uses its own connection to our server and no Google push service.</li>
+<li><b>Cloudflare</b> carries the encrypted traffic to our server (network provider).</li>
 </ul>
-<p>Apart from these providers, legal requirements, or what is needed to protect users' safety, we do not give your data to anyone.</p>
+<p>Apart from these providers and legal requirements we give your data to nobody. We do not sell it.</p>
 
 <h3>6. Retention and deletion</h3>
 <ul>
-<li><b>Closing your account:</b> in the app, Settings → Devices &amp; security → Close account. After the request there is a <b>7-day cooling-off period</b> during which you can undo it with one tap. Then your profile, avatar, device information, encrypted phone number, moments, comments, chats, photos and videos are deleted, free of charge. Your partner is told; from then on they no longer see your phone number or device information, but they can still read and export what you shared until they close their own account.</li>
-<li><b>Hashes kept permanently after closure:</b> the one-way hashes of your phone number, device identifier and account are <b>kept permanently for fraud prevention</b>. Their only use is to stop them being bound again (so after closure that number and that phone cannot be used for tidylove again). They are not stored with your content, are not used for anything else, and are not given to anyone, <b>except where the law requires otherwise</b> (for example an order from a court or regulator, or a verified case of a hijacked or recycled number), in which case we act as the law requires.</li>
-<li><b>Binding record:</b> the server keeps an append-only binding record (times, internal ids, event types; no names and no phone numbers) for security auditing; it is not removed when you close your account.</li>
-<li><b>Backups:</b> server backups are deleted after at most 30 more days.</li>
-<li><b>Crash reports:</b> kept according to the Sentry project's retention setting; they carry no account identifier and cannot be linked to a person.</li>
-<li>You can export your data in the app at any time.</li>
+<li><b>Delete the account:</b> in the app, Settings → Account &amp; security → Delete account (or Our numbers → Delete the account). Either of you can do it. It deletes the account <b>for both of you at once</b>: the sealed number lists, sessions and any sealed envelopes still waiting in the mailbox are deleted from the server, and this phone's chat, photos and moments are cleared; the other phone is signed out immediately and keeps its own copy until its owner removes it. The app asks you to export a backup first and asks twice. It cannot be undone and there is no recovery code.</li>
+<li><b>Other server records:</b> security events for sign-in, number changes and sign-up (with the time, kept while the account exists); an append-only binding record (number hash, account ID, time; permanent); queue metadata while something is in transit (which phone's login session, when, a coarse kind, attachment size; deleted on pickup, 30 days at most). A login session unused for 60 days is signed out and deleted.</li>
+<li><b>Accounts being upgraded:</b> for accounts made before this version, the full content (chats, photos, moments and so on) is still on the server (encrypted on disk, but with a key that lives on the server) until both of you have copied it to your phones. It is deleted as soon as both have; if only one has, at the latest 45 days after the first one finished; if nobody has, it is not deleted.</li>
+<li><b>What we keep after deletion, and why:</b> the <b>hashes of every phone number of both of you and of the account</b> are kept permanently. They are pseudonymous values made with a secret key that stays on the server, <b>not anonymous data</b>: whoever holds the key can check a known number against them, and if the key leaked the whole table could be turned back into numbers. Their only purpose is to make sure these numbers can never register or sign in again (to prevent abuse, fraud and ban evasion, and to protect the other users of the service). They are kept apart from any content, are not used for anything else and are not given to anyone except where the law requires it. This is our legitimate interest and the exercise and defence of legal claims (GDPR Art. 17(3)(e); PIPL Art. 47 and Art. 19 as far as retention is needed). Counters of text messages (per day, week, month and country calling code) contain no number and no person.</li>
+<li><b>Backups:</b> routine server backups are deleted after at most 30 more days; an append-only registry file (number hash, account ID, time) is kept as long as the permanent hashes are. The full-database backup taken before the upgrade for moving old accounts (it holds the plain content of old accounts) is destroyed within 30 days after the old content has been deleted. <b>Crash reports</b> follow the Sentry project's retention setting and carry no account ID.</li>
+<li><b>Active accounts:</b> data stays as long as the account exists. You can export your data (a zip with chats, moments, photos, dates) in the app at any time.</li>
 </ul>
 
 <h3>7. Your rights</h3>
-<p>Depending on where you live (for example China's PIPL, the EU GDPR or California's CCPA), you can ask to access, correct or delete your personal information, export your data, withdraw consent (for example by switching off crash reports), and complain to your local data protection authority. If you cannot open the app, write to <a href="mailto:support@moonsss.com">support@moonsss.com</a>; we answer within 30 days. To protect your account we may need to verify who you are first. Keeping the fraud-prevention hashes described in section 6 may limit the scope of a deletion request.</p>
+<p>Depending on where you live (for example the EU GDPR, China's PIPL or California's CCPA) you can ask for access to, correction of and deletion of your personal information, data portability (the in-app export), restriction of or objection to processing, withdraw your consent, and complain to your data protection authority (in Germany the authority of your federal state, for example the Landesbeauftragte für den Datenschutz; in China the cyberspace administration and public security authorities). Most of this you can do yourself in the app; otherwise write to <a href="mailto:support@moonsss.com">support@moonsss.com</a>, we answer within 30 days (GDPR: one month). We may need to verify who you are first. The permanent number hashes in section 6 may limit the scope of an erasure request.</p>
 
 <h3>8. Children</h3>
-<p>The app is not directed at children. You must be at least 16, or older if the law where you live requires it, to use the app. We do not knowingly collect children's personal information; if you believe we have, contact us and we will delete it.</p>
+<p>The app is not directed at children. You must be at least 16 (in China at least 16 as well, so that no guardian consent is needed) or older where the law of your country says so. We do not knowingly collect children's personal information; if you believe we have, write to us and we delete it.</p>
 
 <h3>9. International processing</h3>
-<p>Your data may be stored and processed outside your country or region, including where our server is located, on Cloudflare's network, where the SMS verification provider processes your number (when phone verification is on), and (only if you switch on crash reports) at Sentry in the EU.</p>
+<p>Your data may be stored and processed outside your country or region: on our server (location: see below), on Cloudflare's network, at the SMS provider (Aliyun in China for +86 numbers; Twilio in the USA for other numbers, based on the EU Standard Contractual Clauses), and, only if you switch on crash reports, at Sentry in the EU. Cross-border transfers from mainland China happen only with the SMS provider for non-China numbers and with your consent given at sign-up. <i>Server location: to be filled in by the operator before launch.</i></p>
 
 <h3>10. Changes</h3>
-<p>When this policy changes, we publish the new version on this page and update the effective date; for significant changes we also tell you in the app.</p>
+<p>When this policy changes we publish the new version here and update the date; for significant changes we also ask for your consent again in the app (the consent version is stored).</p>
+
 </section>
 
 <section id="de" lang="de">
 <h2>Deutsch</h2>
 
 <h3>1. Wer wir sind</h3>
-<p>tidylove ist eine private App für zwei Menschen (ein Paar). Sie wird von moonsss betrieben. Bei Fragen zu dieser Erklärung oder zu deinen Daten schreib an <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
+<p>tidylove ist eine private App für zwei Menschen (ein Paar). Sie wird von moonsss betrieben (Verantwortlicher im Sinne der DSGVO; Verarbeiter personenbezogener Informationen im Sinne des chinesischen PIPL). Bei Fragen zu dieser Erklärung oder zu deinen Daten schreib an <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
 
 <h3>2. Welche Daten wir verarbeiten</h3>
 <ul>
-<li><b>Geräteschlüssel und ein Hash der Gerätekennung.</b> Dein Handy erzeugt auf dem Gerät einen Schlüssel; der Server speichert nur dessen öffentlichen Schlüssel, an dem er dein Gerät erkennt. Ist die Gerätebindung eingeschaltet, speichern wir außerdem einen <b>Einweg-Hash</b> (einen mit einem Serverschlüssel berechneten HMAC) einer Gerätekennung (unter Android die Kennung, die das System bereitstellt; unter iOS eine Zufallskennung, die die App nur für dieses Gerät im Schlüsselbund anlegt), damit ein Gerät nur einmal gebunden werden kann. Unter Android kann die App dem Server eine vom System ausgestellte Integritätsbestätigung des Geräts senden, um Massenregistrierungen zu verhindern.</li>
-<li><b>Handynummer (wenn die Bindung per Handynummer eingeschaltet ist).</b> Deine Nummer wird mit einem SMS-Code bestätigt. Wir speichern sie in zwei Formen: als <b>Einweg-Hash (HMAC)</b>, mit einem Serverschlüssel berechnet, damit eine Nummer nur einmal gebunden werden kann; und als <b>verschlüsselte Nummer</b>, die nur dazu dient, sie deinem Partner bzw. deiner Partnerin anzuzeigen (er oder sie kann deine Handynummer sehen), damit ihr euch gegenseitig bestätigen könnt. Nach der Bindung lässt sie sich nicht lösen, und Nummer oder Gerät lassen sich nicht wechseln; nach einer Neuinstallation der App auf demselben Handy kommst du mit der gebundenen Nummer per SMS zurück. SMS-Versand wird nur pro Tag, Woche, Monat und Ländervorwahl gezählt, um Kosten zu begrenzen und Missbrauch zu verhindern; dabei werden weder Nummer noch IP-Adresse gespeichert.</li>
-<li><b>Profil und Paarung.</b> Spitzname, Profilbild, Geburtstag, die Paarung sowie Geräteinformationen wie dein Handymodell (wird deinem Partner bzw. deiner Partnerin für Geräte- und Sicherheitshinweise angezeigt). Der Name, den du deinem Gegenüber gibst, bleibt nur auf deinem eigenen Handy.</li>
-<li><b>Was ihr teilt.</b> Chattexte, Fotos und Videos, die du bewusst sendest, Momente mit ihren Kommentaren und Likes, Anzahl und Zeitpunkte der „Vermisse dich“-Grüße, Jahrestage und andere wichtige Daten. Diese Inhalte werden nur zwischen dir und deinem Gegenüber geteilt.</li>
+<li><b>Konto.</b> Eine zufällige Konto-ID (nicht aus Angaben über dich abgeleitet), die Zahl der Tage, an denen das Konto aktiv war, und das Datum des letzten aktiven Tages. Du wählst weder Benutzernamen noch Passwort: <b>es gibt kein Passwort, keinen Wiederherstellungscode und keine Gerätebindung</b>.</li>
+<li><b>Handynummern (bis zu 3 pro Person, jede per SMS bestätigt).</b> Der Server speichert von jeder bestätigten Nummer einen <b>Einweg-Hash (HMAC mit einem Serverschlüssel)</b>, die Ländervorwahl und den Zeitpunkt der Bestätigung. Die lesbare Nummer wird <b>nicht auf dem Server gespeichert</b>: Ihr seht die Nummern des anderen, weil eure beiden Handys sie in einer Liste halten, die mit einem Kontoschlüssel versiegelt ist, den nur eure Handys besitzen (der Server speichert nur die versiegelte Liste und kann sie nicht lesen). Im Klartext geht die Nummer nur an den SMS-Anbieter, für die eine Nachricht (siehe Abschnitt 5). Eine Nummer kann nur hinzugefügt werden: sie kann nie geändert, entfernt oder auf eine andere Person übertragen werden.</li>
+<li><b>Anmelde-Sitzungen.</b> Pro angemeldetem Handy ein zufälliges Token; der Server speichert nur dessen Hash.</li>
+<li><b>Profil.</b> Spitzname, Avatar, Region, Zeitzone, Geräteinformationen wie Handymodell und App-Version (für Geräte- und Sicherheitshinweise deinem Partner angezeigt) sowie Version und Zeitpunkt deiner Einwilligung. Der Name, den du deinem Partner gibst, bleibt nur auf deinem Handy.</li>
+<li><b>Was ihr teilt.</b> Chattexte, Fotos und Videos, die du senden willst, Momente mit Kommentaren und Likes, „Vermiss-dich“-Zähler und -Zeiten, Antworten auf die Tagesfrage, Jahrestage und andere Daten. Diese Inhalte liegen <b>nur auf euren beiden Handys</b>, nicht auf dem Server.</li>
 <li><b>Absturzdiagnose (optional, standardmäßig aus).</b> Siehe Abschnitt 5.</li>
-<li><b>IP-Adresse.</b> Wird nur kurz im Arbeitsspeicher des Servers zur Begrenzung von Anfragen und zum Schutz vor Missbrauch verwendet; <b>sie wird nie in Logs geschrieben oder in der Datenbank gespeichert</b>.</li>
+<li><b>IP-Adresse.</b> Nur kurz im Arbeitsspeicher des Servers für Ratenbegrenzung und Missbrauchsschutz; sie wird nie in Logs oder in der Datenbank gespeichert.</li>
 </ul>
-<p><b>Wir erheben keine</b> Standortdaten, Kontakte, Kalender, Gesundheits- oder Zahlungsdaten und keine Werbe-IDs, und wir durchsuchen nie deine Fotomediathek (die App liest nur die Fotos und Videos, die du auswählst oder aufnimmst). Wir zeigen keine Werbung, verkaufen keine Daten, verfolgen dich nicht über Apps hinweg und binden keine Werbe- oder Analyse-SDKs ein.</p>
+<p><b>Wir erheben nicht</b> Standort, Kontakte, Kalender, Gesundheits- oder Zahlungsdaten oder Werbe-IDs und durchsuchen nie deine Fotomediathek. Wir zeigen keine Werbung, verkaufen keine Daten, tracken nicht app-übergreifend und nutzen keine Werbe- oder Analyse-SDKs.</p>
 
 <h3>3. Wie die Daten geschützt werden</h3>
-<p>Die gesamte Übertragung läuft über HTTPS (TLS). Die Datenbank des Servers ist im Ruhezustand verschlüsselt (SQLCipher), Foto- und Videodateien werden zusätzlich einzeln verschlüsselt. <b>Bitte beachte: Eure Inhalte sind derzeit nicht Ende-zu-Ende-verschlüsselt.</b> Die Administration des Servers kann die Daten auf dem Server technisch entschlüsseln; wir sehen uns deine Inhalte nicht ohne berechtigten Grund an (etwa eine gesetzliche Pflicht oder die Bearbeitung deiner eigenen Anfrage).</p>
+<p>Der gesamte Verkehr läuft über HTTPS (TLS). Bevor euer Inhalt ein Handy verlässt, wird er mit einem Kontoschlüssel versiegelt, den nur eure beiden Handys besitzen (AES-256-GCM, <b>Ende-zu-Ende-verschlüsselt</b>). Der Server ist nur ein Briefkasten: Er nimmt den versiegelten Umschlag an, wartet, bis das andere Handy ihn abgeholt und bestätigt hat, und löscht ihn dann sofort; was nicht abgeholt wird, wird spätestens nach 30 Tagen gelöscht. Der Serveradministrator kann den Inhalt eines Umschlags weder lesen noch hat er irgendeine Klartextkopie von Inhalten; sichtbar ist nur, dass es einen Umschlag gibt, wann er gesendet wurde, von welchem Mitglied, eine grobe Art (Chat / Moment / Sonstiges / Vermiss-dich) sowie die Zufalls-ID und Größe einer Fotodatei. <b>Bitte beachte:</b> Diese Ende-zu-Ende-Verschlüsselung bietet kein Forward Secrecy: Wer den Kontoschlüssel in die Hand bekommt (ein entsperrtes Handy, eine durchgesickerte Backup-Datei), kann alles lesen, was damit versiegelt wurde. In der App kannst du ein Backup (ZIP) exportieren: Es ist nicht verschlüsselt und enthält den Kontoschlüssel, bewahre es sicher auf. Euer Inhalt existiert nur auf euren beiden Handys (und in euren Backups): Gehen beide Handys verloren und es gibt kein Backup, ist der Verlauf für immer weg.</p>
 
-<h3>4. Wofür wir die Daten verwenden</h3>
+<h3>4. Wofür wir sie nutzen (Rechtsgrundlagen)</h3>
 <ul>
-<li>Um die App zu betreiben: Paarung, Zustellung von Nachrichten und Inhalten, Benachrichtigungen, Abgleich zwischen euren beiden Handys.</li>
-<li>Kontosicherheit und Betrugsschutz: dein Gerät erkennen und sicherstellen, dass eine Nummer und ein Gerät nur einmal gebunden werden können, um Identitätsmissbrauch und Massenregistrierungen zu verhindern.</li>
-<li>Wenn du es einschaltest: Abstürze untersuchen und beheben.</li>
+<li>Um die App bereitzustellen, die du nutzen willst: Anmeldung, ein Konto für zwei Menschen, Zustellung von Nachrichten und Inhalten, Benachrichtigungen, Abgleich eurer beiden Handys (Art. 6 Abs. 1 lit. b DSGVO; PIPL Art. 13 Abs. 1 Nr. 2).</li>
+<li>Um Konten zu schützen, Missbrauch und Massenregistrierungen zu verhindern und SMS-Kosten zu begrenzen: Ratenbegrenzung, die Nummern-Hashes und die dauerhafte Sperre aus Abschnitt 6 (Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse).</li>
+<li>Deine Einwilligung, die du beim Registrieren durch Setzen des Hakens erteilst (mindestens 16 Jahre, Datenschutzerklärung; Version und Zeitpunkt werden gespeichert), und für die optionale Absturzdiagnose (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen; den Widerruf der Einwilligung bei der Registrierung setzen wir durch Löschen des Kontos um.</li>
+<li>Rechtliche Pflichten sowie Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Art. 6 Abs. 1 lit. c und f DSGVO).</li>
 </ul>
-<p>Rechtsgrundlagen (soweit anwendbar): Erfüllung unseres Vertrags mit dir (Art. 6 Abs. 1 lit. b DSGVO); unser berechtigtes Interesse an Betrugsschutz und Kontosicherheit (lit. f); deine Einwilligung für die Absturzdiagnose (lit. a); Erfüllung rechtlicher Pflichten (lit. c).</p>
 
-<h3>5. Dritte und Dienstleister</h3>
+<h3>5. Empfänger und Dienstleister</h3>
 <ul>
-<li><b>SMS-Verifizierungsanbieter:</b> Ist die Bestätigung per Handynummer eingeschaltet, senden wir den Code über den von uns gewählten SMS-Verifizierungsanbieter. Der Anbieter verarbeitet deine Nummer nur, um die SMS zuzustellen und die Bestätigung abzuschließen.</li>
-<li><b>Sentry (Absturzdiagnose, EU-Region, Daten in Deutschland/EU):</b> nur nachdem du in den Einstellungen „Absturzberichte senden“ eingeschaltet hast. Beschränkt auf technische Daten wie Fehlerart, Stacktrace, App-Version, Betriebssystemversion, Handymodell, Arbeitsspeicher und Bildschirmgröße; <b>nie</b> Fehlertext, Nachrichten, Fotos, Spitznamen, Konto- oder Partnerangaben, IP-Adresse oder Standort. Der Schalter ist standardmäßig aus, und das Ausschalten beendet das Senden sofort. Abstürze in der nativen Systemschicht des Handys werden nicht gemeldet.</li>
-<li><b>Benachrichtigungsdienste der Plattform:</b> Unter Android empfängt die App Hinweise über ihre eigene Verbindung zu unserem Server und nutzt keinen Push-Dienst von Google. Unter iOS laufen Benachrichtigungen, die zugestellt werden, während die App nicht läuft, über den Apple Push Notification Service (APNs).</li>
-<li><b>Netzwerk:</b> Unser Server ist über das Netzwerk von Cloudflare erreichbar, dein verschlüsselter Datenverkehr läuft daher über Cloudflare.</li>
+<li><b>SMS-Bestätigung:</b> Nummern mit +86 werden über <b>Alibaba Cloud (Aliyun) Phone Number Verification</b> bestätigt (Verarbeitung in Festlandchina); alle anderen Nummern über <b>Twilio Verify</b> (Twilio Inc., USA, und Unterauftragsverarbeiter). Der Anbieter erhält deine Nummer und die Code-Nachricht nur, um den Code zuzustellen und zu prüfen.</li>
+<li><b>Sentry (Absturzdiagnose, EU-Region, Speicherung in Deutschland/EU):</b> nur, nachdem du „Absturzberichte senden“ einschaltest. Nur technische Daten (Fehlerart, Stacktrace, App- und Systemversion, Handymodell, Speicher, Bildschirmgröße), nie Fehlertext, Nachrichten, Fotos, Spitznamen, Konto- oder Partnerangaben, IP-Adresse oder Standort. Standardmäßig aus.</li>
+<li><b>Apple Push Notification Service</b> unter iOS. Unter Android nutzt die App eine eigene Verbindung zu unserem Server und keinen Google-Push-Dienst.</li>
+<li><b>Cloudflare</b> transportiert den verschlüsselten Verkehr zu unserem Server (Netzwerkanbieter).</li>
 </ul>
-<p>Außer an diese Dienstleister, bei gesetzlichen Pflichten oder wenn es zum Schutz der Sicherheit von Nutzerinnen und Nutzern nötig ist, geben wir deine Daten an niemanden weiter.</p>
+<p>Außer an diese Dienstleister und aufgrund gesetzlicher Pflichten geben wir deine Daten an niemanden weiter. Wir verkaufen sie nicht.</p>
 
 <h3>6. Speicherdauer und Löschung</h3>
 <ul>
-<li><b>Konto schließen:</b> in der App unter Einstellungen → Geräte &amp; Sicherheit → Konto schließen. Nach dem Antrag gibt es eine <b>Bedenkzeit von 7 Tagen</b>, in der du mit einem Tippen zurücknehmen kannst. Danach werden dein Profil, Profilbild, deine Geräteinformationen, die verschlüsselte Handynummer, Momente, Kommentare, Chats, Fotos und Videos gelöscht, kostenlos. Dein Gegenüber wird benachrichtigt; ab dann sieht er oder sie deine Handynummer und Geräteinformationen nicht mehr, kann aber das, was ihr geteilt habt, weiter lesen und exportieren, bis er oder sie das eigene Konto ebenfalls schließt.</li>
-<li><b>Nach dem Schließen dauerhaft gespeicherte Hashes:</b> Die Einweg-Hashes deiner Handynummer, deiner Gerätekennung und deines Kontos werden <b>zum Betrugsschutz dauerhaft gespeichert</b>. Sie dienen ausschließlich dazu, eine erneute Bindung zu verhindern (nach dem Schließen können diese Nummer und dieses Handy also nicht mehr für tidylove verwendet werden). Sie liegen nicht bei deinen Inhalten, werden für nichts anderes verwendet und an niemanden weitergegeben, <b>es sei denn, das Gesetz verlangt etwas anderes</b> (etwa die Anordnung eines Gerichts oder einer Behörde oder eine nachgewiesen missbrauchte oder vom Anbieter neu vergebene Nummer); dann handeln wir, wie es das Gesetz verlangt.</li>
-<li><b>Bindungsprotokoll:</b> Der Server führt ein nur ergänzbares Bindungsprotokoll (Zeitpunkte, interne IDs, Ereignisarten; keine Namen und keine Handynummern) für Sicherheitsprüfungen; es wird beim Schließen des Kontos nicht entfernt.</li>
-<li><b>Sicherungen:</b> Serversicherungen werden nach höchstens 30 weiteren Tagen gelöscht.</li>
-<li><b>Absturzberichte:</b> werden gemäß der Aufbewahrungseinstellung des Sentry-Projekts gespeichert; sie enthalten keine Kontokennung und lassen sich keiner Person zuordnen.</li>
-<li>Du kannst eure Daten jederzeit in der App exportieren.</li>
+<li><b>Konto löschen:</b> in der App unter Einstellungen → Konto &amp; Sicherheit → Konto löschen (oder Unsere Nummern → Konto löschen). Jede*r von euch kann das tun. Das Konto wird <b>für euch beide sofort</b> gelöscht: versiegelte Nummernlisten, Sitzungen und noch wartende versiegelte Umschläge werden vom Server gelöscht, und Chat, Fotos und Momente auf diesem Handy werden geleert; das andere Handy wird sofort abgemeldet und behält seine eigene Kopie, bis sein*e Besitzer*in sie entfernt. Die App bittet dich vorher, ein Backup zu exportieren, und fragt zweimal nach. Es lässt sich nicht rückgängig machen, und es gibt keinen Wiederherstellungscode.</li>
+<li><b>Weitere Server-Einträge:</b> Sicherheitsereignisse für Anmeldung, Nummernwechsel und Registrierung (mit Zeit, solange das Konto besteht); ein nur anhängbares Bindungsprotokoll (Nummern-Hash, Konto-ID, Zeit; dauerhaft); Warteschlangen-Metadaten während der Zustellung (welche Handy-Sitzung, wann, grobe Art, Anhangsgröße; beim Abholen gelöscht, höchstens 30 Tage). Eine Anmelde-Sitzung, die 60 Tage nicht benutzt wurde, wird abgemeldet und gelöscht.</li>
+<li><b>Konten im Umzug:</b> bei Konten aus früheren Versionen liegen die vollständigen Inhalte (Chats, Fotos, Momente usw.) noch auf dem Server (verschlüsselt auf der Platte, aber mit einem Schlüssel, der auf dem Server liegt), bis ihr beide sie auf eure Handys kopiert habt. Sie werden gelöscht, sobald beide fertig sind; ist nur einer fertig, spätestens 45 Tage nach dem Ersten; ist niemand fertig, wird nicht gelöscht.</li>
+<li><b>Was wir nach dem Löschen behalten und warum:</b> die <b>Hashes aller Handynummern von euch beiden und des Kontos</b> bleiben dauerhaft gespeichert. Es sind pseudonyme Werte, gebildet mit einem geheimen Schlüssel, der auf dem Server bleibt, <b>keine anonymen Daten</b>: Wer den Schlüssel hat, kann eine bekannte Nummer dagegen prüfen, und bei einem Schlüsselleck ließe sich die ganze Tabelle in Nummern zurückrechnen. Ihr einziger Zweck: sicherzustellen, dass diese Nummern sich nie wieder registrieren oder anmelden können (Schutz vor Missbrauch, Betrug und Umgehung von Sperren sowie Schutz der anderen Nutzer). Sie werden getrennt von allen Inhalten aufbewahrt, nicht anderweitig verwendet und nur weitergegeben, wenn das Gesetz es verlangt. Rechtsgrundlage ist unser berechtigtes Interesse und die Geltendmachung und Verteidigung von Rechtsansprüchen (Art. 17 Abs. 3 lit. e DSGVO). SMS-Zähler (pro Tag, Woche, Monat und Ländervorwahl) enthalten keine Nummer und keine Person.</li>
+<li><b>Backups:</b> übliche Server-Backups werden nach spätestens 30 weiteren Tagen gelöscht; eine nur anhängbare Registerdatei (Nummern-Hash, Konto-ID, Zeit) bleibt so lange wie die dauerhaften Hashes. Das vor dem Umstieg gemachte Voll-Backup der Datenbank (es enthält die Klartext-Inhalte alter Konten) wird innerhalb von 30 Tagen nach dem Löschen der alten Inhalte vernichtet. <b>Absturzberichte</b> folgen der Aufbewahrungseinstellung des Sentry-Projekts und tragen keine Konto-ID.</li>
+<li><b>Aktive Konten:</b> Die Daten bleiben, solange das Konto besteht. Deine Daten kannst du jederzeit in der App exportieren (ZIP mit Chats, Momenten, Fotos, Daten).</li>
 </ul>
 
 <h3>7. Deine Rechte</h3>
-<p>Je nachdem, wo du lebst (zum Beispiel nach der DSGVO, dem chinesischen PIPL oder dem kalifornischen CCPA), kannst du Auskunft, Berichtigung oder Löschung deiner personenbezogenen Daten verlangen, deine Daten exportieren, eine Einwilligung widerrufen (etwa indem du die Absturzberichte ausschaltest) und dich bei deiner Datenschutz-Aufsichtsbehörde beschweren. Wenn du die App nicht öffnen kannst, schreib an <a href="mailto:support@moonsss.com">support@moonsss.com</a>; wir antworten innerhalb von 30 Tagen. Zum Schutz deines Kontos müssen wir eventuell zuerst prüfen, wer du bist. Die in Abschnitt 6 beschriebene Aufbewahrung der Hashes zum Betrugsschutz kann den Umfang eines Löschantrags einschränken.</p>
+<p>Je nachdem, wo du lebst (z. B. DSGVO in der EU, PIPL in China, CCPA in Kalifornien), kannst du Auskunft, Berichtigung und Löschung deiner personenbezogenen Daten verlangen, Datenübertragbarkeit (der Export in der App), Einschränkung der Verarbeitung oder Widerspruch, deine Einwilligung widerrufen und dich bei deiner Datenschutzaufsichtsbehörde beschweren (in Deutschland bei der Aufsichtsbehörde deines Bundeslandes; in China bei den Behörden für Cyberspace und öffentliche Sicherheit). Vieles davon kannst du selbst in der App tun; sonst schreib an <a href="mailto:support@moonsss.com">support@moonsss.com</a>, wir antworten innerhalb von 30 Tagen (DSGVO: einen Monat). Eventuell müssen wir vorher deine Identität prüfen. Die dauerhaften Nummern-Hashes aus Abschnitt 6 können den Umfang eines Löschverlangens einschränken.</p>
 
 <h3>8. Kinder</h3>
-<p>Die App richtet sich nicht an Kinder. Du musst mindestens 16 Jahre alt sein, oder älter, wenn das Recht deines Landes es verlangt, um die App zu nutzen. Wir erheben wissentlich keine personenbezogenen Daten von Kindern; falls du glaubst, dass das doch geschehen ist, melde dich bei uns, und wir löschen sie.</p>
+<p>Die App richtet sich nicht an Kinder. Du musst mindestens 16 Jahre alt sein (auch in China, damit keine Einwilligung eines Erziehungsberechtigten nötig ist) oder älter, wenn das Recht deines Landes es verlangt. Wir erheben wissentlich keine personenbezogenen Daten von Kindern; falls du glaubst, dass das doch geschehen ist, schreib uns, und wir löschen sie.</p>
 
 <h3>9. Verarbeitung im Ausland</h3>
-<p>Deine Daten können außerhalb deines Landes oder deiner Region gespeichert und verarbeitet werden, unter anderem am Standort unseres Servers, im Netzwerk von Cloudflare, dort, wo der SMS-Verifizierungsanbieter deine Nummer verarbeitet (wenn die Bestätigung per Handynummer eingeschaltet ist), und (nur wenn du Absturzberichte einschaltest) bei Sentry in der EU.</p>
+<p>Deine Daten können außerhalb deines Landes oder deiner Region gespeichert und verarbeitet werden: auf unserem Server (Standort: siehe unten), im Netzwerk von Cloudflare, beim SMS-Anbieter (Aliyun in China für +86-Nummern; Twilio in den USA für alle anderen Nummern, auf Grundlage der EU-Standardvertragsklauseln) und, nur wenn du Absturzberichte einschaltest, bei Sentry in der EU. Übermittlungen aus Festlandchina ins Ausland erfolgen nur an den SMS-Anbieter für Nummern außerhalb Chinas und mit deiner bei der Registrierung erteilten Einwilligung. <i>Serverstandort: vom Betreiber vor dem Start einzutragen.</i></p>
 
 <h3>10. Änderungen</h3>
-<p>Wenn sich diese Erklärung ändert, veröffentlichen wir die neue Fassung auf dieser Seite und aktualisieren das Datum, ab dem sie gilt; über wesentliche Änderungen informieren wir dich zusätzlich in der App.</p>
+<p>Wenn sich diese Erklärung ändert, veröffentlichen wir die neue Fassung hier und aktualisieren das Datum; bei wesentlichen Änderungen holen wir in der App erneut deine Einwilligung ein (die Version der Einwilligung wird gespeichert).</p>
+
 </section>
 
 <footer>© moonsss · <a href="mailto:support@moonsss.com">support@moonsss.com</a></footer>
