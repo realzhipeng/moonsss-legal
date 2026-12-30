@@ -13,7 +13,7 @@ li{margin:.3rem 0} .meta{color:#777}
 </head>
 <body>
 <h1>TidyNote · Privacy Policy / 隐私政策</h1>
-<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-28 · App id: app.moonsss.tidynote · <a href="https://realzhipeng.github.io/moonsss-legal/tidynote/privacy/">https://realzhipeng.github.io/moonsss-legal/tidynote/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
+<p class="meta">Effective date / 生效日期：2026-12-27 · Last updated / 最后更新：2026-12-30 · App id: app.moonsss.tidynote · <a href="https://realzhipeng.github.io/moonsss-legal/tidynote/privacy/">https://realzhipeng.github.io/moonsss-legal/tidynote/privacy/</a> · Contact / 联系：<a href="mailto:support@moonsss.com">support@moonsss.com</a></p>
 <p><a href="#zh">中文</a> · <a href="#en">English</a></p>
 <section id="en" lang="en">
 <h2>English</h2>
@@ -21,10 +21,11 @@ li{margin:.3rem 0} .meta{color:#777}
 <p><strong>Stored on your device</strong>: your notes (Markdown text), notebooks, tags, attachments you add (images, PDFs, audio, files, handwriting), note history, search index and preferences. The optional sync token is kept in the Android Keystore through secure storage. The optional app-lock PIN is stored only as a salted hash. Uninstalling the app or clearing its storage deletes everything the app holds on the device. If Android's system backup is on for your phone, the system may copy the app's data to your own Google account as it does for any app; that is controlled by you in Android settings and is not sent to us.</p>
 <p><strong>Encrypted notes</strong>: you can lock a single note with a password. Its text is encrypted on the device (AES-256-GCM) before it is saved or synced, so your server only holds ciphertext. We do not know the password and cannot recover it. The title and tags of the note stay readable.</p>
 <p><strong>Sync (optional, off until you configure it)</strong>: if you enter the address of your own TidyNote server, the app sends your notes, history and attachments to that server and receives changes from it. The data goes only to that address. We do not operate it and cannot see it. Use https or a private network (VPN, Tailscale) when traffic leaves your home network.</p>
+<p><strong>AI assistant (optional, off until you add a key)</strong>: if you enter your own OpenRouter API key in Settings and run an AI action (summarize, rewrite, fix grammar, suggest tags or title, translate, ask about a note), the text of that note and your question are sent from this device directly to openrouter.ai, which passes them to the model you chose. This happens only when you trigger an action; nothing is sent in the background and nothing goes through our servers. For an encrypted note the app asks for confirmation first, because the decrypted text is what gets sent. Opening the model picker downloads OpenRouter's public model list. Your key is kept in the device keystore, is never synced, logged or sent anywhere except to openrouter.ai, and can be removed in Settings. OpenRouter and the model provider handle the text under their own terms and privacy policies.</p>
 <p><strong>Web pages you link or clip</strong>: when you add a link, use the link preview or clip a web page, the app fetches that page (and its preview image) directly from the site, as a browser would, and caches the title, description and image on the device. The site sees your IP address and the request. Only public http(s) addresses are fetched. Nothing is sent to us.</p>
 <p><strong>Permissions, and what they are for</strong></p>
 <ul>
-<li>INTERNET: sync with your own server; link previews and web clipping.</li>
+<li>INTERNET: sync with your own server; link previews and web clipping; AI actions you trigger (openrouter.ai).</li>
 <li>POST_NOTIFICATIONS: reminders for tasks you set. The system asks only when a reminder exists. Reminders are scheduled on the device; no push service is used.</li>
 <li>RECEIVE_BOOT_COMPLETED: re-schedule your reminders after the phone restarts.</li>
 <li>VIBRATE: used by the notification channel for reminders.</li>
@@ -45,10 +46,11 @@ li{margin:.3rem 0} .meta{color:#777}
 <p><strong>存放在你的设备上</strong>：笔记（Markdown 文本）、笔记本、标签、你添加的附件（图片、PDF、音频、文件、手写）、笔记历史、搜索索引和偏好设置。可选的同步令牌通过安全存储放在 Android Keystore 中；可选的应用锁 PIN 只以加盐哈希保存。卸载应用或清除应用存储，即删除应用在设备上的全部内容。如果你的手机开启了 Android 系统备份，系统可能像对其他应用一样把应用数据备份到你自己的 Google 账号；这由你在 Android 设置中控制，不会发送给我们。</p>
 <p><strong>加密笔记</strong>：你可以用密码锁住单篇笔记。正文在设备上用 AES-256-GCM 加密后才保存和同步，所以你的服务器只有密文。我们不知道密码，也无法找回。笔记的标题和标签仍然可见。</p>
 <p><strong>同步（可选，配置之前不启用）</strong>：如果你填写了自己的 TidyNote 服务器地址，应用会把笔记、历史和附件发送到该服务器，并从中接收更改。数据只发往该地址。我们不运营它，也看不到其中内容。数据要离开家庭网络时，请使用 https 或私有网络（VPN、Tailscale）。</p>
+<p><strong>AI 助手（可选，填入密钥前不启用）</strong>：如果你在设置里填写自己的 OpenRouter API 密钥并运行 AI 功能（总结、改写、修正语法、推荐标签或标题、翻译、就笔记提问），该笔记的文字和你的问题会从本机直接发往 openrouter.ai，再由其转交给你选择的模型。只有你主动触发时才会发送，不会在后台发送，也不经过我们的服务器。对加密笔记，应用会先请你确认，因为发送的是解密后的文字。打开模型选择器会下载 OpenRouter 公开的模型列表。密钥保存在设备密钥库中，不会同步、不写日志，也只会发给 openrouter.ai，可随时在设置中删除。OpenRouter 和模型提供方按各自条款和隐私政策处理这些文字。</p>
 <p><strong>你链接或剪藏的网页</strong>：当你添加链接、使用链接预览或剪藏网页时，应用会像浏览器一样直接从该网站获取页面（及预览图），并在设备上缓存标题、简介和图片。该网站会看到你的 IP 地址和请求。只获取公网 http(s) 地址。不会向我们发送任何内容。</p>
 <p><strong>权限及用途</strong></p>
 <ul>
-<li>INTERNET：与你自己的服务器同步；链接预览和网页剪藏。</li>
+<li>INTERNET：与你自己的服务器同步；链接预览和网页剪藏；你主动触发的 AI 功能（openrouter.ai）。</li>
 <li>POST_NOTIFICATIONS：你设置的任务提醒。仅在存在提醒时由系统询问。提醒在设备上定时，不使用推送服务。</li>
 <li>RECEIVE_BOOT_COMPLETED：手机重启后重新安排提醒。</li>
 <li>VIBRATE：提醒通知渠道使用。</li>
