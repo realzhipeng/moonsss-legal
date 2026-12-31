@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy / 隐私政策 — Contribution (splitbill)</title>
+<title>Privacy policy / Datenschutz / 隐私政策 — Contribution (splitbill)</title>
 <style>
 :root { color-scheme: light dark; --fg:#1d2327; --muted:#5f6b73; --bg:#fff; --line:#dde3e7; --acc:#1f7a4d; }
 @media (prefers-color-scheme: dark) { :root { --fg:#e6eaed; --muted:#a3adb4; --bg:#14181b; --line:#2c3439; --acc:#6fcf97; } }
@@ -19,63 +19,116 @@ nav a { padding:.35rem .9rem; border:1px solid var(--line); border-radius:999px;
 a { color:var(--acc); overflow-wrap:anywhere; }
 code { font-family:ui-monospace,Consolas,monospace; font-size:.88em; background:rgba(127,127,127,.14); padding:.05em .3em; border-radius:4px; overflow-wrap:anywhere; }
 ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; } th,td { border:1px solid var(--line); padding:.35rem .5rem; text-align:left; vertical-align:top; }
 </style>
 <body>
 <main>
-<h1>Privacy policy / 隐私政策 — Contribution (splitbill)</h1>
-<p class="meta"><em>Last updated / 更新日期: 2026-12-27 · <a href="https://realzhipeng.github.io/moonsss-legal/splitbill/privacy/">https://realzhipeng.github.io/moonsss-legal/splitbill/privacy/</a></em></p>
-<nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
+<h1>Privacy policy / Datenschutz / 隐私政策 — Contribution (splitbill)</h1>
+<p class="meta"><em>Last updated / Stand / 更新日期: 2026-12-27 · Operator / Betreiber / 运营方: moonsss · <a href="mailto:support@moonsss.com">support@moonsss.com</a> · <a href="https://realzhipeng.github.io/moonsss-legal/splitbill/privacy/">https://realzhipeng.github.io/moonsss-legal/splitbill/privacy/</a></em></p>
+<nav><a href="#en">English</a><a href="#de" lang="de">Deutsch</a><a href="#zh" lang="zh-CN">中文</a></nav>
 <section id="en" lang="en"><h2>English</h2>
-<p><strong>Who we are.</strong> Contribution ("the app", package <code>com.moonsss.contribution</code>) is an Android app for tracking shared expenses and working out who owes whom. Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
-<p><strong>In short.</strong> Everything you enter stays <strong>on your phone</strong>. The app has no accounts, no ads, no analytics, no crash reporting, no tracking and requests no Internet permission, so it cannot send your data anywhere on its own.</p>
-<h3>What the app stores on your device</h3>
+<p>Last updated: 2026-12-27</p>
+<p>Contribution ("the app") is local-first: everything works on your device without an account. If you choose to sign in, the app can back up your projects online and share them with friends. This page says exactly what is then sent and stored.</p>
+<h2>Without an account</h2>
+<p>Nothing leaves your device. The app has no analytics, no advertising and no crash reporting. The people, activities, expenses, payments, recurring rules and receipt photos you enter are stored as plain files in the app's private storage and are removed when you uninstall the app or use "Clear all data" in Settings. Android's system backup may include this private storage if you enabled it for your device (controlled by your device settings, not by us); the sign-in session is excluded from it.</p>
+<h2>With an account (optional)</h2>
+<p>You can sign in with Google or Sign in with Apple. Then we collect and store on our server (hosted by the developer in the European Union, encrypted at rest):</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Why</th>
+<th>Kept until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account identifier from Google or Apple (an opaque id), the e-mail address the provider reports (if verified), display name if the provider supplies one</td>
+<td>to recognise you, show who is in a shared project</td>
+<td>you delete the account</td>
+</tr>
+<tr>
+<td>Device name and a random device id for each signed-in device, last-seen time</td>
+<td>to keep sessions secure and let you sign out a device</td>
+<td>you sign out or delete the account</td>
+</tr>
+<tr>
+<td>The data of the projects you sync or share: project name, participants' names, expenses, payments (amounts, dates, descriptions, who paid / owes, categories, currency, notes)</td>
+<td>to back up, to use the project on several devices and to share it with the people you invite</td>
+<td>you leave/delete the project or delete the account (removed within 30 days from backups)</td>
+</tr>
+<tr>
+<td>Project membership: which account is in which project, the person it chose to be, invitation links (stored only as a hash) with their expiry</td>
+<td>to run sharing</td>
+<td>project deleted, member removed, or account deleted</td>
+</tr>
+</tbody>
+</table>
+<p>Receipt photos are <strong>not</strong> uploaded. We do not sell data, show ads, or share data with third parties; the sign-in providers only learn that you signed in to this app. Server logs contain method, route, status and timing, never the content of requests, tokens or addresses.</p>
+<h2>Sharing with friends</h2>
+<p>When you invite someone (QR code or link) they can join the project and from then on see and edit its expenses, payments and participant names, and see the display names of the other members. Anyone who has an invitation link before it expires or is revoked can ask to join: share it only with people you trust, and revoke it in the project's "Invite friends" screen. You can remove members you invited if you own the project.</p>
+<h2>Deleting your data</h2>
+<p>Settings → Account → "Delete account" deletes your account and its cloud data at once. Projects you own that other people have joined pass to the longest-standing member; projects without other members are deleted. Copies on the server's encrypted backups disappear within 30 days. Data on your device stays until you delete it. You can also email support@moonsss.com. "Sign out" stops syncing and keeps your local data.</p>
+<h2>Camera and photos</h2>
+<p>The app does not hold the CAMERA permission itself. "Take photo" on an expense asks your system camera app for one picture; "Choose photo" opens the system picker; the receipt stays on your device. "Join with code" uses Google's code scanner from Google Play services, which reads a QR code with the camera in a system screen; the image is processed on the device and not sent to us.</p>
+<h2>Network</h2>
+<p>The app declares the INTERNET permission only for the optional account features above. It connects to our server (<code>split.tpyy.org</code>) over HTTPS, and to Google/Apple only when you sign in.</p>
+<h2>Sharing files</h2>
+<p>Exports (CSV, PDF, image, backup file) are created only when you tap the matching button and are handed to the app you choose. After that, the receiving app's own privacy policy applies. Importing a backup reads only the file you choose and shows a preview before anything is changed.</p>
+<h2>Children</h2>
+<p>The app is not directed at children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new text is published with the app update. Questions: support@moonsss.com.</p>
+</section>
+<section id="de" lang="de"><h2>Deutsch</h2>
+<p>Stand: 27.12.2026</p>
+<p>Contribution arbeitet lokal zuerst: Ohne Konto funktioniert alles auf deinem Gerät. Wenn du dich anmeldest, kann die App Projekte online sichern und mit Freunden teilen. Hier steht genau, was dann gesendet und gespeichert wird.</p>
+<h2>Ohne Konto</h2>
+<p>Es verlassen keine Daten dein Gerät. Keine Analyse, keine Werbung, keine Absturzberichte. Personen, Aktivitäten, Ausgaben, Zahlungen, Daueraufträge und Belegfotos liegen im privaten App-Speicher und werden beim Deinstallieren oder mit „Alle Daten löschen“ entfernt. Die Anmeldesitzung ist von der Android-Datensicherung ausgeschlossen.</p>
+<h2>Mit Konto (optional)</h2>
+<p>Anmeldung mit Google oder Apple. Dann speichern wir auf unserem Server (vom Entwickler in der EU betrieben, verschlüsselt):</p>
 <ul>
-<li>People names, activities, expenses, payments, recurring-expense rules and your settings (language, theme, currency), as plain files in the app's private storage.</li>
-<li>Receipt photos you attach to an expense. They are scaled down and kept in the app's private storage only, and are never uploaded.</li>
-<li>Nothing else about you: no location, contacts, device or advertising identifier.</li>
+<li>Konto-Kennung von Google/Apple (undurchsichtige ID), bestätigte E-Mail-Adresse, Anzeigename (falls geliefert): zur Erkennung und Anzeige der Mitglieder; gelöscht mit dem Konto.</li>
+<li>Gerätename, zufällige Geräte-ID und letzte Nutzung je angemeldetem Gerät: für sichere Sitzungen; gelöscht beim Abmelden oder Löschen des Kontos.</li>
+<li>Daten der synchronisierten oder geteilten Projekte: Projektname, Namen der Teilnehmer, Ausgaben und Zahlungen (Beträge, Datum, Beschreibung, Zahler/Anteile, Kategorie, Währung, Notizen): für Sicherung, Mehrgeräte-Nutzung und Teilen; gelöscht beim Verlassen/Löschen des Projekts oder des Kontos (aus Sicherungen binnen 30 Tagen).</li>
+<li>Projektmitgliedschaft (welches Konto in welchem Projekt, welche Person) und Einladungslinks (nur als Hash) samt Ablaufdatum: für die Teilen-Funktion.</li>
 </ul>
-<p>If Android's <strong>device backup</strong> is switched on in your phone's settings, Android may include the app's data in your Google backup. That is controlled by your phone settings, not by the app.</p>
-<h3>What leaves your device, and only if you choose it</h3>
-<p>Only when you export or share data (for example a backup file or a settlement summary) through Android's share sheet or file picker, or when you tap the feedback option, which opens your email app with a pre-filled message that you review and send yourself. The app hands the file to the app or location you pick; what that app does with it is governed by its own policy.</p>
-<h3>Permissions</h3>
-<p>The app requests no dangerous permissions and no Internet access. It does not hold the camera permission: when you tap "Take photo" the app asks your system camera app to take one picture, and "Choose photo" opens the system picker. "Save as image" writes one picture you asked for to your Pictures folder through Android's media store.</p>
-<h3>Your choices</h3>
-<ul>
-<li>Edit or delete people, activities, expenses and payments in the app.</li>
-<li>Remove all local data by uninstalling the app or clearing its storage in Android settings.</li>
-</ul>
-<h3>Children</h3>
-<p>The app is not directed at children and collects no personal data from anyone.</p>
-<h3>Selling or sharing data</h3>
-<p>We do not collect, sell or share your data, and do not use it for advertising or profiling.</p>
-<h3>Changes and contact</h3>
-<p>If this policy changes, the new text is published at this address and the date above is updated. Questions or requests: <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
+<p>Belegfotos werden <strong>nicht</strong> hochgeladen. Wir verkaufen keine Daten, zeigen keine Werbung und geben nichts an Dritte weiter; die Anmeldeanbieter erfahren nur, dass du dich in dieser App angemeldet hast. Server-Logs enthalten nur Methode, Pfad, Status und Dauer.</p>
+<h2>Teilen mit Freunden</h2>
+<p>Wer über QR-Code oder Link beitritt, kann Ausgaben, Zahlungen und Teilnehmernamen des Projekts sehen und bearbeiten und die Anzeigenamen der Mitglieder sehen. Ein Einladungslink gilt bis zum Ablauf oder Widerruf für jeden, der ihn hat: nur an Vertraute weitergeben und im Bildschirm „Freunde einladen“ widerrufen. Der Eigentümer kann Mitglieder entfernen.</p>
+<h2>Daten löschen</h2>
+<p>Einstellungen → Konto → „Konto löschen“ löscht Konto und Cloud-Daten sofort. Projekte, die dir gehören und denen andere beigetreten sind, gehen an das am längsten beteiligte Mitglied; Projekte ohne weitere Mitglieder werden gelöscht. Kopien in verschlüsselten Server-Sicherungen verschwinden binnen 30 Tagen. Lokale Daten bleiben, bis du sie löschst. Oder per E-Mail an support@moonsss.com. „Abmelden“ beendet nur die Synchronisierung.</p>
+<h2>Kamera und Fotos</h2>
+<p>Die App hält die CAMERA-Berechtigung nicht selbst. „Foto aufnehmen“ ruft die System-Kamera auf, „Foto wählen“ die System-Auswahl; Belege bleiben auf dem Gerät. „Mit Code beitreten“ nutzt den Code-Scanner der Google Play-Dienste; das Bild wird auf dem Gerät verarbeitet und nicht an uns gesendet.</p>
+<h2>Netzwerk</h2>
+<p>Die INTERNET-Berechtigung dient nur den optionalen Kontofunktionen: HTTPS-Verbindung zu unserem Server (split.tpyy.org), zu Google/Apple nur bei der Anmeldung.</p>
+<h2>Sonstiges</h2>
+<p>Exporte entstehen nur auf Tastendruck; der Import zeigt vorab eine Vorschau. Die App richtet sich nicht an Kinder. Änderungen erscheinen mit dem App-Update. Kontakt: support@moonsss.com.</p>
 </section>
 <section id="zh" lang="zh-CN"><h2>中文</h2>
-<p><strong>我们是谁。</strong> Contribution（以下简称"应用"，包名 <code>com.moonsss.contribution</code>）是一款记录共同开销、计算谁该付给谁的 Android 应用。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
-<p><strong>简而言之。</strong> 你录入的所有内容都<strong>保存在你的手机上</strong>。应用没有账号、没有广告、没有统计分析、没有崩溃上报、不做追踪，也不申请联网权限，因此无法自行把数据发送到任何地方。</p>
-<h3>应用在你设备上保存什么</h3>
+<p>最后更新：2026-12-27</p>
+<p>Contribution 以本地优先：不登录也能完整使用，数据只在你的设备上。若你选择登录，应用可在线备份项目并与朋友共享；以下说明此时会发送并保存哪些数据。</p>
+<h2>不登录时</h2>
+<p>没有任何数据离开设备。无统计、无广告、无崩溃上报。你录入的人员、活动、支出、还款、周期规则和小票照片保存在应用私有存储中，卸载应用或在设置中“清除全部数据”即删除。登录会话不会进入系统备份。</p>
+<h2>登录后（可选）</h2>
+<p>可使用 Google 或 Apple 登录。此时我们在服务器（由开发者托管，位于欧盟，静态加密）收集并保存：</p>
 <ul>
-<li>成员姓名、活动、开销、还款记录、定期支出规则和设置（语言、主题、币种），以普通文件保存在应用私有存储中。</li>
-<li>你为开销添加的收据照片：缩小后只保存在应用私有存储中，不会上传。</li>
-<li>不保存其他个人信息：不含位置、通讯录、设备或广告标识符。</li>
+<li>Google/Apple 提供的账号标识（不透明 ID）、已验证的邮箱地址、显示名（若提供）：用于识别你、在共享项目中显示成员；删除账号时删除。</li>
+<li>每台已登录设备的名称、随机设备 ID、最近使用时间：用于会话安全和退出设备；退出或删除账号时删除。</li>
+<li>你同步或共享的项目数据：项目名、参与者姓名、支出与还款（金额、日期、说明、付款人/分摊、类别、币种、备注）：用于备份、多设备使用和共享；离开/删除项目或删除账号后删除（备份中最长 30 天内消失）。</li>
+<li>项目成员关系（哪个账号在哪个项目、对应哪位人员）和邀请链接（仅存哈希）及其有效期：用于共享功能。</li>
 </ul>
-<p>如果你在手机设置中开启了 Android <strong>设备备份</strong>，Android 可能会把应用数据纳入你的 Google 备份，这由手机设置控制，而非应用。</p>
-<h3>哪些数据会离开设备（仅限你主动选择）</h3>
-<p>仅当你通过 Android 分享面板或文件选择器导出或分享数据（如备份文件、结算摘要）时，或点击反馈选项时（会打开你的邮件应用并预填内容，由你自行检查并发送）。应用把文件交给你选定的应用或位置，对方如何处理受其自身政策约束。</p>
-<h3>权限</h3>
-<p>应用不申请危险权限，也不申请联网权限，也不持有相机权限：点"拍照"时由系统相机应用拍一张照片交给应用，"选择照片"打开系统选择器；"保存为图片"仅把你要求导出的一张图片通过 Android 媒体库写入"图片"文件夹。</p>
-<h3>你的选择</h3>
-<ul>
-<li>可在应用内编辑或删除成员、活动、开销和还款记录。</li>
-<li>卸载应用或在系统设置中清除应用存储即可删除全部本地数据。</li>
-</ul>
-<h3>儿童</h3>
-<p>应用不面向儿童，也不向任何人收集个人数据。</p>
-<h3>出售或共享数据</h3>
-<p>我们不收集、出售或共享你的数据，也不用于广告或用户画像。</p>
-<h3>变更与联系</h3>
-<p>政策变更时，新版本将发布在本地址并更新上方日期。问题或请求：<a href="mailto:support@moonsss.com">support@moonsss.com</a>。</p>
+<p>小票照片<strong>不会</strong>上传。我们不出售数据、不展示广告、不与第三方共享数据；登录提供方只会知道你登录了本应用。服务器日志只含请求方法、路径、状态和耗时，不含内容、令牌或地址。</p>
+<h2>与朋友共享</h2>
+<p>你邀请的人（二维码或链接）加入后，可查看并编辑该项目的支出、还款和参与者姓名，并看到其他成员的显示名。邀请链接在过期或被撤销前，任何拿到它的人都可申请加入，请只发给信任的人，并可在“邀请朋友”页撤销。项目创建者可移除成员。</p>
+<h2>删除数据</h2>
+<p>设置 → 账号 → “删除账号”会立即删除账号及云端数据。你创建且已有他人加入的项目会转交给最早加入的成员；没有其他成员的项目会被删除。服务器加密备份中的副本在 30 天内消失。本机数据保留，直到你自行删除。也可发邮件至 support@moonsss.com。“退出登录”只停止同步，不删除本机数据。</p>
+<h2>相机与照片</h2>
+<p>应用本身不持有相机权限。记账时“拍照”调用系统相机，“选择照片”打开系统选择器，小票只保存在本机。“扫码加入”使用 Google Play 服务提供的扫码界面读取二维码，图像在设备上处理，不会发给我们。</p>
+<h2>网络</h2>
+<p>INTERNET 权限仅用于上述可选账号功能：通过 HTTPS 连接我们的服务器（split.tpyy.org），仅在你登录时连接 Google/Apple。</p>
+<h2>其他</h2>
+<p>导出文件仅在你点击对应按钮时生成并交给你选择的应用；导入备份只读取你选的文件并先预览。应用不面向儿童。政策变更随应用更新发布。联系：support@moonsss.com。</p>
 </section>
 </main>
 </body>
