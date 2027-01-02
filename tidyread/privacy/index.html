@@ -24,7 +24,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <body>
 <main>
 <h1>Privacy policy / 隐私政策 — TidyRead (tidyread)</h1>
-<p class="meta"><em>Last updated / 更新日期: 2027-01-02 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/</a></em></p>
+<p class="meta"><em>Last updated / 更新日期: 2027-01-03 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/</a></em></p>
 <nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
 <section id="en" lang="en"><h2>English</h2>
 <p><strong>Who we are.</strong> TidyRead ("the app", package <code>app.moonsss.tidyread</code>) is a reader and library for EPUB, TXT and PDF books. Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
@@ -54,11 +54,12 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <h3>Backup files you create</h3>
 <p>Settings → Backup &amp; restore writes one ZIP file that you save wherever you choose. It contains your library data, categories, reading progress, bookmarks, highlights and notes, reading statistics and selected settings, and the book files only if you tick that option. The app does not send this file anywhere, and API keys and sync tokens are never put in it. Anyone who gets the file can read what is in it, so keep it as carefully as your books and notes.</p>
 <h3>Permissions</h3>
-<p>The Android app declares one permission:</p>
+<p>The Android app declares these permissions:</p>
 <ul>
 <li><strong>Internet</strong> (<code>INTERNET</code>) — only for the three optional features above. Release builds allow only encrypted (https) connections, except to the local device itself.</li>
+<li><strong>Notifications, foreground service and wake lock</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>) — only while you use read-aloud: a playback notification with play, pause, previous, next and stop keeps reading going when the screen is off and lets you control it from the lock screen or a headset. The notification shows the chapter and book title and contains no other data. On Android 13 and later the app asks for notification permission the first time you start read-aloud; if you decline, reading still works inside the app.</li>
 </ul>
-<p>The app does not request storage, photo, camera, microphone, location, contacts or notification permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for an EPUB, PDF or TXT file and pick TidyRead; the app only reads the files you pick or send to it.</p>
+<p>The app does not request storage, photo, camera, microphone, location or contacts permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for an EPUB, PDF or TXT file and pick TidyRead; the app only reads the files you pick or send to it.</p>
 <h3>Your choices, retention and deletion</h3>
 <ul>
 <li>Data stays on the device until you delete it. Uninstalling the app deletes the local data. Delete books, bookmarks, highlights and notes in the app; clear a conversation in the AI panel. Backup files you saved are yours to delete.</li>
@@ -102,11 +103,12 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <h3>你创建的备份文件</h3>
 <p>设置 → 备份与恢复会生成一个 ZIP 文件，保存到你选择的位置。其中包含书库数据、分类、阅读进度、书签、高亮与笔记、阅读统计和部分设置；只有勾选"包含书籍文件"时才会带上书籍本身。应用不会把这个文件发送到任何地方，API 密钥和同步令牌永远不会写入其中。拿到该文件的人可以读取其中内容，请像保管书籍和笔记一样保管它。</p>
 <h3>权限</h3>
-<p>Android 版只声明了一项权限：</p>
+<p>Android 版声明以下权限：</p>
 <ul>
 <li><strong>网络</strong>（<code>INTERNET</code>）—— 只用于上述三项可选功能。正式版只允许加密（https）连接，设备本机除外。</li>
+<li><strong>通知、前台服务与唤醒锁</strong>（<code>POST_NOTIFICATIONS</code>、<code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code>）—— 仅在你使用朗读时：一条带播放、暂停、上一段、下一段、停止的播放通知，让息屏后继续朗读，并可从锁屏或耳机控制；通知只显示章节名和书名，不含其他数据。Android 13 及以上在你第一次开始朗读时请求通知权限；拒绝后仍可在应用内朗读。</li>
 </ul>
-<p>应用不申请存储、相册、相机、麦克风、位置、通讯录或通知权限。书籍通过系统文件选择器导入，或由你对 EPUB、PDF、TXT 文件选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
+<p>应用不申请存储、相册、相机、麦克风、位置或通讯录权限。书籍通过系统文件选择器导入，或由你对 EPUB、PDF、TXT 文件选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
 <h3>你的选择、数据保留与删除</h3>
 <ul>
 <li>数据一直保留在设备上，直到你删除。卸载应用即删除本地数据。可在应用里删除书籍、书签、高亮和笔记，在 AI 面板里清空对话。你保存的备份文件由你自己删除。</li>
