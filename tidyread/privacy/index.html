@@ -27,7 +27,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p class="meta"><em>Last updated / 更新日期: 2027-01-03 · app version 0.1.0 and later · <a href="https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/">https://realzhipeng.github.io/moonsss-legal/tidyread/privacy/</a></em></p>
 <nav><a href="#en">English</a><a href="#zh" lang="zh-CN">中文</a></nav>
 <section id="en" lang="en"><h2>English</h2>
-<p><strong>Who we are.</strong> TidyRead ("the app", package <code>app.moonsss.tidyread</code>) is a reader and library for EPUB, MOBI/AZW3, FB2, HTML, Markdown, DOCX, TXT and PDF books (DRM-free files only). Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
+<p><strong>Who we are.</strong> TidyRead ("the app", package <code>app.moonsss.tidyread</code>) is a reader and library for EPUB, MOBI/AZW3, FB2, HTML, Markdown, DOCX, TXT, PDF and CBZ/CBT comic books (DRM-free files only). Publisher: <strong>moonsss</strong>. Contact: <strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>.</p>
 <p><strong>In short.</strong> Your books, shelf, reading progress, bookmarks, highlights and notes, reading statistics, reading settings and AI analysis results are stored <strong>on your device</strong>. There are no accounts. The app contains no advertising, analytics, tracking or crash-reporting SDK. Four optional features can send data off the device, and <strong>each works only after you set it up</strong>: sync to your own server, AI features and lookups with your own OpenRouter key, cloud voices for read-aloud, and book discovery.</p>
 <h3>What the app stores on your device</h3>
 <ul>
@@ -60,7 +60,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>) — only to tell whether the device is on Wi-Fi, for the optional "audio over Wi-Fi only" setting of read-aloud audio sharing. The app does not read network names or your location.</li>
 <li><strong>Notifications, foreground service and wake lock</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>) — only while you use read-aloud: a playback notification with play, pause, previous, next and stop keeps reading going when the screen is off and lets you control it from the lock screen or a headset. The notification shows the chapter and book title and contains no other data. On Android 13 and later the app asks for notification permission the first time you start read-aloud; if you decline, reading still works inside the app.</li>
 </ul>
-<p>The app does not request storage, photo, camera, microphone, location or contacts permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for a supported book file (EPUB, PDF, TXT, MOBI/AZW3, FB2, HTML, Markdown or DOCX) and pick TidyRead; the app only reads the files you pick or send to it.</p>
+<p>The app does not request storage, photo, camera, microphone, location or contacts permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for a supported book file (EPUB, PDF, TXT, MOBI/AZW3, FB2, HTML, Markdown, DOCX or CBZ/CBT) and pick TidyRead; the app only reads the files you pick or send to it.</p>
 <h3>Your choices, retention and deletion</h3>
 <ul>
 <li>Data stays on the device until you delete it. Uninstalling the app deletes the local data. Delete books, bookmarks, highlights and notes in the app; clear a conversation in the AI panel. Backup files you saved are yours to delete.</li>
@@ -77,7 +77,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>If this policy changes, the new text is published at this address and the date above is updated. Questions or requests: <a href="mailto:support@moonsss.com">support@moonsss.com</a>.</p>
 </section>
 <section id="zh" lang="zh-CN"><h2>中文</h2>
-<p><strong>我们是谁。</strong> TidyRead（以下简称"应用"，包名 <code>app.moonsss.tidyread</code>）是一款支持 EPUB、MOBI/AZW3、FB2、HTML、Markdown、DOCX、TXT、PDF（仅限无 DRM 文件）的阅读与书库应用。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
+<p><strong>我们是谁。</strong> TidyRead（以下简称"应用"，包名 <code>app.moonsss.tidyread</code>）是一款支持 EPUB、MOBI/AZW3、FB2、HTML、Markdown、DOCX、TXT、PDF、CBZ/CBT 漫画（仅限无 DRM 文件）的阅读与书库应用。发布者：<strong>moonsss</strong>。联系邮箱：<strong><a href="mailto:support@moonsss.com">support@moonsss.com</a></strong>。</p>
 <p><strong>一句话。</strong> 你的书、书架、阅读进度、书签、高亮与笔记、阅读统计、阅读设置和 AI 分析结果都<strong>保存在你的设备上</strong>。没有账号体系。应用不含广告、统计分析、跟踪或崩溃上报 SDK。有四项可选功能会让数据离开设备，而且<strong>都要你自己设置后才会工作</strong>：同步到你自己的服务器、使用你自己的 OpenRouter 密钥的 AI 功能与查词、朗读用的云端语音、书目发现。</p>
 <h3>应用在你的设备上保存什么</h3>
 <ul>
@@ -110,7 +110,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <li><strong>网络状态</strong>（<code>ACCESS_NETWORK_STATE</code>）—— 仅用于判断设备当前是否连着 Wi-Fi，服务于可选的“音频仅在 Wi-Fi 下传输”设置。应用不读取网络名称，也不读取你的位置。</li>
 <li><strong>通知、前台服务与唤醒锁</strong>（<code>POST_NOTIFICATIONS</code>、<code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code>）—— 仅在你使用朗读时：一条带播放、暂停、上一段、下一段、停止的播放通知，让息屏后继续朗读，并可从锁屏或耳机控制；通知只显示章节名和书名，不含其他数据。Android 13 及以上在你第一次开始朗读时请求通知权限；拒绝后仍可在应用内朗读。</li>
 </ul>
-<p>应用不申请存储、相册、相机、麦克风、位置或通讯录权限。书籍通过系统文件选择器导入，或由你对受支持的书籍文件（EPUB、PDF、TXT、MOBI/AZW3、FB2、HTML、Markdown、DOCX）选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
+<p>应用不申请存储、相册、相机、麦克风、位置或通讯录权限。书籍通过系统文件选择器导入，或由你对受支持的书籍文件（EPUB、PDF、TXT、MOBI/AZW3、FB2、HTML、Markdown、DOCX、CBZ/CBT）选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
 <h3>你的选择、数据保留与删除</h3>
 <ul>
 <li>数据一直保留在设备上，直到你删除。卸载应用即删除本地数据。可在应用里删除书籍、书签、高亮和笔记，在 AI 面板里清空对话。你保存的备份文件由你自己删除。</li>
