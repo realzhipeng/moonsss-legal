@@ -32,16 +32,16 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <h3>What the app stores on your device</h3>
 <ul>
 <li>The book files you import, your shelf and categories, reading progress, bookmarks, your highlights and the notes you attach to them, the trash, and your reading settings.</li>
-<li>Reading statistics: how long and how much you read, per book and per hour of the day. They stay on the device and are never synced; they leave it only inside a backup file you create yourself (see below).</li>
+<li>Reading statistics: how long and how much you read, per book and per hour of the day. They stay on the device unless you leave statistics sync on (the default once you connect your own server, with a switch in Settings → Sync): then each device sends its own per-day, per-hour, per-book totals to your server and adds them up across your devices. They also leave the device inside a backup file you create yourself (see below).</li>
 <li>If you use AI: the chapter analyses (summaries, characters, plot, terms) and your conversations about each book.</li>
 <li>If you use Discover: a short-lived cache of book lists and AI picks.</li>
-<li>If you look up text: saved pronunciations, translations and AI explanations with your lookup history (kept until you clear them in Settings; included in backups you create, never synced), and cached read-aloud audio (not backed up, not synced, clearable in Settings).</li>
+<li>If you look up text: saved pronunciations, translations and AI explanations with your lookup history (kept until you clear them in Settings; included in backups you create; sent to your own sync server only if you keep lookup-history sync on), and cached read-aloud audio (not backed up, clearable in Settings; shared through your own server only if you switch on audio sharing, which is off by default).</li>
 <li>Your API keys and sync token, in the system secure storage (Android Keystore-backed storage / iOS Keychain). On Android they are excluded from cloud backup and device transfer.</li>
 </ul>
 <p>The developer has no access to any of this. The app does not collect your name, e-mail, location, contacts or any advertising identifier.</p>
 <h3>What leaves your device, and only if you choose it</h3>
 <ol>
-<li><strong>Sync to your own server (optional).</strong> Sync starts only after you enter a server address and a device token in Settings. The app then sends your shelf, categories, reading progress, bookmarks, highlights and notes, AI analysis results and the book files themselves to <em>that</em> server, and receives them back on your other devices. Reading statistics are not sent. The developer does not run this server, has no access to it and cannot see the data; whoever runs the server controls it. The token is kept in secure storage and sent only to that server. Clear the address and token in Settings to stop syncing.</li>
+<li><strong>Sync to your own server (optional).</strong> Sync starts only after you enter a server address and a device token in Settings. The app then sends your shelf, categories, reading progress, bookmarks, highlights and notes, AI analysis results and the book files themselves to <em>that</em> server, and receives them back on your other devices. Settings → Sync → “What to sync” has a switch for each category; turning one off only stops syncing it and deletes nothing. Besides the items above, these can be synced to that server: reading settings (global and per book; brightness-type, device-specific settings only if you switch them on), reading statistics, your lookup history with the saved pronunciations, translations and AI explanations (the text you looked up is part of it), and read-aloud presets (service, model, voice, accent, speed, per-book accent). Optionally, generated read-aloud audio can be shared through the same server so another device need not ask the cloud voice again (off by default, Wi-Fi only by default, and the server keeps at most its configured quota, 2 GB by default). API keys, the sync token and the server address are never synced. The developer does not run this server, has no access to it and cannot see the data; whoever runs the server controls it. The token is kept in secure storage and sent only to that server. Clear the address and token in Settings to stop syncing.</li>
 <li><strong>AI features (optional, bring your own key).</strong> Analysis of a book, chatting about a book, and AI book picks work only after you paste your own <a href="https://openrouter.ai/keys">OpenRouter</a> key in the app's AI settings. The key is kept in secure storage and sent only to <code>openrouter.ai</code>, as the authorization header. Without a key nothing is sent.
 <ul>
 <li><em>Analysis and chat:</em> passages of the book's chapter text (for chat, the passages most relevant to your question and, if the spoiler guard is on, only what you have read so far), together with your questions and the conversation so far, are sent to OpenRouter and the model you chose. Each chapter is analysed once and the result is cached on your device. PDF books are not analysed.</li>
@@ -81,16 +81,16 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <h3>应用在你的设备上保存什么</h3>
 <ul>
 <li>你导入的书籍文件、书架和分类、阅读进度、书签、你的高亮以及附在高亮上的笔记、回收站，以及阅读设置。</li>
-<li>阅读统计：你读了多久、读了多少，按书和按一天中的小时记录。它们只留在设备上，不会同步；只有写进你自己创建的备份文件时才会离开设备（见下文）。</li>
+<li>阅读统计：你读了多久、读了多少，按书和按一天中的小时记录。它们默认留在设备上；连接你自己的服务器后，“统计同步”默认开启（可在设置 → 同步中关闭）：每台设备把自己按天、按小时、按书的累计发送到你的服务器，并在各设备间相加。它们也会写进你自己创建的备份文件（见下文）。</li>
 <li>如果使用 AI：各章节的分析结果（摘要、人物、情节、术语）和你关于每本书的对话。</li>
 <li>如果使用发现页：书单和 AI 推荐的短期缓存。</li>
-<li>如果使用查词：已保存的注音、翻译和 AI 解释及查词记录（保留到你在设置里清除；包含在你创建的备份中，不同步），以及缓存的朗读音频（不进备份、不同步，可在设置里清除）。</li>
+<li>如果使用查词：已保存的注音、翻译和 AI 解释及查词记录（保留到你在设置里清除；包含在你创建的备份中；只有保持“查词记录同步”开启时才会发送到你自己的同步服务器），以及缓存的朗读音频（不进备份，可在设置里清除；只有你打开默认关闭的“音频共享”后才会经你自己的服务器共享）。</li>
 <li>你的 API 密钥和同步令牌，存放在系统安全存储中（Android 的 Keystore 支持存储 / iOS 钥匙串）。在 Android 上它们不会进入云备份和设备迁移。</li>
 </ul>
 <p>开发者无法访问这些内容。应用不收集你的姓名、邮箱、位置、通讯录，也不收集广告标识。</p>
 <h3>哪些数据会离开设备（仅当你选择时）</h3>
 <ol>
-<li><strong>同步到你自己的服务器（可选）。</strong> 只有在设置里填写服务器地址和设备令牌后才会同步。之后应用会把书架、分类、阅读进度、书签、高亮与笔记、AI 分析结果以及书籍文件本身发送到<em>该</em>服务器，并在你的其他设备上取回。阅读统计不会发送。开发者不运行这台服务器，无法访问，也看不到其中的数据；服务器由运行它的人掌控。令牌保存在安全存储中，只发给该服务器。在设置里清除地址和令牌即停止同步。</li>
+<li><strong>同步到你自己的服务器（可选）。</strong> 只有在设置里填写服务器地址和设备令牌后才会同步。之后应用会把书架、分类、阅读进度、书签、高亮与笔记、AI 分析结果以及书籍文件本身发送到<em>该</em>服务器，并在你的其他设备上取回。设置 → 同步 →“同步内容”里每一类都有开关，关闭只是停止同步，不会删除任何数据。除上述内容外，还可同步到该服务器的有：阅读设置（全局和按书；亮度这类设备相关项只有你打开开关才同步）、阅读统计、查词记录及已保存的注音、翻译和 AI 解释（你查过的文字也在其中）、读音预设（服务、模型、音色、口音、语速、按书口音）。另可选：生成的朗读音频可经同一服务器共享，让另一台设备不必再向云端语音请求（默认关闭、默认仅 Wi-Fi，服务器最多保留其配置的额度，默认 2 GB）。API 密钥、同步令牌和服务器地址永远不会被同步。开发者不运行这台服务器，无法访问，也看不到其中的数据；服务器由运行它的人掌控。令牌保存在安全存储中，只发给该服务器。在设置里清除地址和令牌即停止同步。</li>
 <li><strong>AI 功能（可选，自备密钥）。</strong> 书籍分析、与书聊天和 AI 荐书，只有在你于 AI 设置中填入自己的 <a href="https://openrouter.ai/keys">OpenRouter</a> 密钥后才可用。密钥保存在安全存储中，仅作为授权头发往 <code>openrouter.ai</code>。没有密钥就不会发送任何内容。
 <ul>
 <li><em>分析与聊书：</em> 书中章节文本的片段（聊天时是与你的问题最相关的片段；若开启防剧透，则只包含你已读过的部分），连同你的提问和此前的对话，会发送给 OpenRouter 及你所选的模型。每个章节只分析一次，结果缓存在设备上。PDF 不做分析。</li>
