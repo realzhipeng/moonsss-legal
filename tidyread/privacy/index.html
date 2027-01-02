@@ -57,6 +57,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>The Android app declares these permissions:</p>
 <ul>
 <li><strong>Internet</strong> (<code>INTERNET</code>) — only for the three optional features above. Release builds allow only encrypted (https) connections, except to the local device itself.</li>
+<li><strong>Network state</strong> (<code>ACCESS_NETWORK_STATE</code>) — only to tell whether the device is on Wi-Fi, for the optional "audio over Wi-Fi only" setting of read-aloud audio sharing. The app does not read network names or your location.</li>
 <li><strong>Notifications, foreground service and wake lock</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>) — only while you use read-aloud: a playback notification with play, pause, previous, next and stop keeps reading going when the screen is off and lets you control it from the lock screen or a headset. The notification shows the chapter and book title and contains no other data. On Android 13 and later the app asks for notification permission the first time you start read-aloud; if you decline, reading still works inside the app.</li>
 </ul>
 <p>The app does not request storage, photo, camera, microphone, location or contacts permissions. Books are opened through the system file picker, or when you choose "Open with" or "Share" for an EPUB, PDF or TXT file and pick TidyRead; the app only reads the files you pick or send to it.</p>
@@ -106,6 +107,7 @@ ul,ol { padding-left:1.3rem; } li { margin:.3rem 0; }
 <p>Android 版声明以下权限：</p>
 <ul>
 <li><strong>网络</strong>（<code>INTERNET</code>）—— 只用于上述三项可选功能。正式版只允许加密（https）连接，设备本机除外。</li>
+<li><strong>网络状态</strong>（<code>ACCESS_NETWORK_STATE</code>）—— 仅用于判断设备当前是否连着 Wi-Fi，服务于可选的“音频仅在 Wi-Fi 下传输”设置。应用不读取网络名称，也不读取你的位置。</li>
 <li><strong>通知、前台服务与唤醒锁</strong>（<code>POST_NOTIFICATIONS</code>、<code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>、<code>WAKE_LOCK</code>）—— 仅在你使用朗读时：一条带播放、暂停、上一段、下一段、停止的播放通知，让息屏后继续朗读，并可从锁屏或耳机控制；通知只显示章节名和书名，不含其他数据。Android 13 及以上在你第一次开始朗读时请求通知权限；拒绝后仍可在应用内朗读。</li>
 </ul>
 <p>应用不申请存储、相册、相机、麦克风、位置或通讯录权限。书籍通过系统文件选择器导入，或由你对 EPUB、PDF、TXT 文件选择"用…打开"/"分享"并选中 TidyRead；应用只读取你选择或发送给它的文件。</p>
